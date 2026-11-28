@@ -4,13 +4,13 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const { GoogleGenAI } = require("@google/genai");
-
+const path = require("path");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
-
+app.use(express.static(path.join(__dirname, "../frontend")));
 // Connect to Gemini
 if (!process.env.GEMINI_API_KEY) {
   console.error("GEMINI_API_KEY is missing from .env");
