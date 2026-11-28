@@ -6,7 +6,7 @@ const cors = require("cors");
 const { GoogleGenAI } = require("@google/genai");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
@@ -341,8 +341,8 @@ const prompt = `
 // Start Server
 // ========================================
 
-const server = app.listen(PORT, "127.0.0.1", () => {
-  console.log(`SUNY backend is running on http://localhost:${PORT}`);
+const server = app.listen(PORT, "0.0.0.0", () => {
+  console.log(`SUNY backend is running on port ${PORT}`);
 });
 
 server.on("error", (error) => {
