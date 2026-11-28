@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9fc">
+  <title>SUNY | متابعة صحة الأطفال</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+  <div id="loginScreen" class="hidden">
+    <div class="balloons">
+      <span class="balloon balloon-pink">🎈</span>
+      <span class="balloon balloon-blue">🎈</span>
+      <span class="balloon balloon-orange">🎈</span>
+      <span class="balloon balloon-green">🎈</span>
+    </div>
+
+    <main class="login-wrap">
+      <div class="logo">
+        <span>♡</span>
+        <span>SUNY<small>لصحة أطفالنا</small></span>
+      </div>
+
+      <h1 id="loginTitle">تسجيل الدخول</h1>
+      <p id="loginDescription">مرحبًا بك في مساحة عائلتك.</p>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginName">الاسم</label>
+          <input id="loginName" placeholder="اسم ولي الأمر" required>
+        </div>
+
+        <div class="field">
+          <label for="loginEmail">البريد الإلكتروني</label>
+          <input id="loginEmail" type="email" placeholder="name@example.com" required>
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">كلمة المرور</label>
+          <input id="loginPassword" type="password" placeholder="كلمة المرور" required>
+        </div>
+
+        <button class="action-btn" type="submit" style="width:100%">
+          دخول للمعاينة
+        </button>
+      </form>
+
+      <p style="margin-top:14px;font-size:11px">
+        هذه نسخة HTML تجريبية؛ تسجيل الدخول هنا محلي ولا يتصل بقاعدة بيانات المشروع.
+      </p>
+    </main>
+  </div>
+
+  <div id="app" class="app-shell">
+    <aside id="sidebar" class="sidebar">
+      <a href="#" class="brand" data-page="dashboard">
+        <span class="logo">
+          <span>♡</span>
+          <span>SUNY<small>لصحة أطفالنا</small></span>
+        </span>
+      </a>
+
+      <div class="workspace-label" id="workspaceLabel">مساحة عائلتك</div>
+
+      <nav id="navigation">
+        <button class="nav-item active" data-page="dashboard">
+          <span class="nav-symbol">⌂</span>
+          <span data-ar="لوحة التحكم" data-en="Dashboard">لوحة التحكم</span>
+        </button>
+
+        <button class="nav-item" data-page="children">
+          <span class="nav-symbol">♧</span>
+          <span data-ar="أطفالي" data-en="My children">أطفالي</span>
+        </button>
+
+        <button class="nav-item" data-page="health-records">
+          <span class="nav-symbol">▤</span>
+          <span data-ar="السجل الصحي" data-en="Health records">السجل الصحي</span>
+        </button>
+
+        <button class="nav-item" data-page="vaccinations">
+          <span class="nav-symbol">✚</span>
+          <span data-ar="التطعيمات" data-en="Vaccinations">التطعيمات</span>
+        </button>
+
+        <button class="nav-item" data-page="appointments">
+          <span class="nav-symbol">▦</span>
+          <span data-ar="المواعيد الطبية" data-en="Appointments">المواعيد الطبية</span>
+        </button>
+
+        <button class="nav-item" data-page="health-guides">
+          <span class="nav-symbol">▣</span>
+          <span data-ar="الإرشادات الصحية" data-en="Health guides">الإرشادات الصحية</span>
+        </button>
+
+        <button class="nav-item" data-page="community">
+          <span class="nav-symbol">☷</span>
+          <span data-ar="المجتمع" data-en="Community">المجتمع</span>
+        </button>
+
+        <button class="nav-item" data-page="notifications">
+          <span class="nav-symbol">♧</span>
+          <span data-ar="الإشعارات" data-en="Notifications">الإشعارات</span>
+        </button>
+
+        <button class="nav-item" data-page="growth">
+          <span class="nav-symbol">↗</span>
+          <span data-ar="سجل النمو" data-en="Growth">سجل النمو</span>
+        </button>
+
+        <button class="nav-item" data-page="ai-symptoms">
+          <span class="nav-symbol">✧</span>
+          <span data-ar="تحليل الأعراض بالذكاء الاصطناعي" data-en="AI Symptom Analysis">
+            تحليل الأعراض بالذكاء الاصطناعي
+          </span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="privacy-card">
+          <div style="font-size:25px">♧</div>
+          <strong data-ar="خصوصية طفلك أولويتنا" data-en="Your child's privacy comes first">
+            خصوصية طفلك أولويتنا
+          </strong>
+          <p data-ar="كل لحظة رعاية تبدأ بالطمأنينة."
+             data-en="Every little moment of care matters.">
+            كل لحظة رعاية تبدأ بالطمأنينة.
+          </p>
+          <a href="#" data-page="privacy">
+            <span data-ar="سياسة الخصوصية" data-en="Privacy policy">سياسة الخصوصية</span> ↗
+          </a>
+        </div>
+
+        <button class="nav-item" data-page="settings">
+          <span class="nav-symbol">⚙</span>
+          <span data-ar="إعدادات الحساب" data-en="Settings">إعدادات الحساب</span>
+        </button>
+
+        <button class="nav-item logout" id="logoutButton">
+          <span class="nav-symbol">↪</span>
+          <span data-ar="تسجيل الخروج" data-en="Sign out">تسجيل الخروج</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-start">
+          <button class="icon-button mobile-menu" id="menuButton" aria-label="فتح القائمة">☰</button>
+          <span class="top-crumb">
+            SUNY <span>‹</span> <span id="crumbLabel">لوحة التحكم</span>
+          </span>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="top-search" data-page="health-guides">
+            ⌕ <span data-ar="ابحث في المنصة..." data-en="Search SUNY...">ابحث في المنصة...</span>
+          </button>
+
+          <button class="language-button" id="languageButton">◎ <span>English</span></button>
+
+          <button class="icon-button notification-bell"
+                  data-page="notifications" aria-label="الإشعارات">
+            ♧<span id="unreadBadge">2</span>
+          </button>
+
+          <span class="topbar-divider"></span>
+
+          <button class="user-menu" data-page="settings"
+                  style="border:0;background:none;text-align:start;cursor:pointer">
+            <span class="avatar small" id="userAvatar">ل</span>
+            <span>
+              <strong id="userName">ولي الأمر</strong>
+              <small id="userRole">حساب ولي الأمر</small>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content"></main>
+
+      <footer class="app-footer">
+        <span>© <span id="year"></span> SUNY</span>
+        <span data-ar="بكل حب، لصحة أطفالنا" data-en="Made with care, for little lives">
+          بكل حب، لصحة أطفالنا <span class="pink">♡</span>
+        </span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h2 id="modalTitle">إضافة سجل</h2>
+        <button class="close-btn" id="closeModal" aria-label="إغلاق">×</button>
+      </div>
+
+      <form id="recordForm">
+        <div class="field">
+          <label id="fieldNameLabel" for="recordName">الاسم / العنوان</label>
+          <input id="recordName" required>
+        </div>
+        <div class="field" id="recordChildField" hidden>
+  <label for="recordChild">
+    الطفل
+  </label>
+  <select id="recordChild">
+    <option value="">اختاري الطفل</option>
+  </select>
+</div>
+
+        <div class="field">
+          <label for="recordDate" id="fieldDateLabel">التاريخ</label>
+          <input id="recordDate" type="date">
+        </div>
+
+        <div class="field">
+          <label for="recordDetails" id="fieldDetailsLabel">ملاحظات</label>
+          <textarea id="recordDetails"></textarea>
+        </div>
+
+        <div class="action-row">
+          <button class="action-btn" type="submit" id="saveRecordButton">حفظ</button>
+          <button class="action-btn secondary" type="button" id="cancelModal">إلغاء</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

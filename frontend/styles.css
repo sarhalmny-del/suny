@@ -1,0 +1,5175 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Main colors */
+  --bg: #FBF6EE;
+  --surface: #FFFFFF;
+  --ink: #3B2F3A;
+  --muted: #8A7C86;
+  --line: #F0E6DC;
+
+  /* Semantic colors */
+  --rose: #D9648A;
+  --rose-soft: #FCE4EC;
+
+  --sky: #5BA7D6;
+  --sky-soft: #E3F1FA;
+
+  --sage: #6DB38A;
+  --sage-soft: #E4F3EA;
+
+  --sun: #F2B544;
+  --sun-soft: #FDF0D2;
+
+  --lav: #9B87D6;
+  --lav-soft: #EEE9FA;
+
+  /* Components */
+  --radius-card: 20px;
+  --radius-ctl: 14px;
+  --radius-pill: 20px;
+
+  --shadow-card: 0 10px 30px -20px rgba(120,80,60,.25);
+
+  /* Legacy aliases - preserve existing JS/CSS selectors */
+  --pink: var(--rose);
+  --deep: var(--rose);
+  --light: var(--rose-soft);
+
+  --blue: var(--sky-soft);
+  --blue-dark: var(--sky);
+
+  --green: var(--sage-soft);
+  --green-dark: var(--sage);
+
+  --orange: var(--sun-soft);
+  --orange-dark: #A87517;
+
+  --butter: var(--sun-soft);
+  --white: var(--surface);
+
+  --shadow: var(--shadow-card);
+  --radius: var(--radius-card);
+}
+
+
+/* ==============================
+   General
+============================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Cairo', Tahoma, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+/* ==============================
+   Sidebar
+============================== */
+
+.sidebar {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 258px;
+  background: #FFFFFF;
+  border-inline-end: 1px solid var(--line);
+  padding: 22px 16px;
+  display: flex;
+  flex-direction: column;
+  z-index: 40;
+  overflow-y: auto;
+}
+
+.brand {
+  display: block;
+  padding: 0 10px 24px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--deep);
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.logo > span:first-child {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: var(--butter);
+  display: grid;
+  place-items: center;
+  font-size: 27px;
+}
+
+.logo small {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.workspace-label {
+  font-size: 11px;
+  color: #A2A0AD;
+  padding: 0 12px 10px;
+}
+
+#navigation {
+  display: grid;
+  gap: 5px;
+}
+
+.nav-item {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #666477;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: start;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: .18s;
+}
+
+.nav-item:hover {
+  background: #E5F5FC;
+  color: #568DA8;
+}
+
+.nav-item.active {
+  background: #DDF2FC;
+  color: #568DA8;
+  font-weight: 800;
+}
+
+.nav-symbol {
+  width: 22px;
+  text-align: center;
+  font-size: 18px;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.privacy-card {
+  background: #EFF8E9;
+  border: 1px solid var(--green);
+  border-radius: 16px;
+  padding: 15px;
+  margin: 0 2px 15px;
+  color: var(--green-dark);
+}
+
+.privacy-card strong {
+  display: block;
+  font-size: 12px;
+}
+
+.privacy-card p {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 4px 0;
+}
+
+.privacy-card a {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.logout {
+  color: #B45C75;
+}
+
+/* ==============================
+   Main Layout
+============================== */
+
+.main-column {
+  min-height: 100vh;
+  margin-inline-start: 258px;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  height: 76px;
+  background: #FFFFFFF2;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(12px);
+}
+
+.topbar-start,
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.top-crumb {
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.top-crumb > span:first-child {
+  color: #C9B9C3;
+  margin: 0 8px;
+}
+
+.topbar-actions {
+  gap: 14px;
+}
+
+.top-search,
+.language-button,
+.icon-button,
+.user-menu {
+  border: 1px solid var(--line);
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 8px 12px;
+  color: var(--muted);
+}
+
+.top-search {
+  font-size: 12px;
+  min-width: 190px;
+  text-align: start;
+}
+
+.language-button {
+  color: var(--deep);
+  font-weight: 700;
+}
+
+.icon-button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  font-size: 18px;
+}
+
+.notification-bell #unreadBadge {
+  position: absolute;
+  top: -5px;
+  inset-inline-end: -5px;
+  background: var(--pink);
+  color: #FFFFFF;
+  border-radius: 20px;
+  min-width: 17px;
+  height: 17px;
+  font-size: 10px;
+  display: grid;
+  place-items: center;
+}
+
+.topbar-divider {
+  height: 30px;
+  border-inline-start: 1px solid var(--line);
+}
+
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: start;
+  border: 0;
+}
+
+.user-menu strong,
+.user-menu small {
+  display: block;
+}
+
+.user-menu strong {
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.user-menu small {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--light);
+  color: var(--deep);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+
+.avatar.small {
+  width: 34px;
+  height: 34px;
+}
+
+.mobile-menu {
+  display: none;
+}
+
+/* ==============================
+   Main Content
+============================== */
+
+.main-content {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 30px 34px;
+  flex: 1;
+}
+
+.app-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 34px;
+  color: #A3A0AD;
+  font-size: 11px;
+  border-top: 1px solid var(--line);
+}
+
+.pink {
+  color: var(--pink);
+}
+
+/* ==============================
+   Page Heading
+============================== */
+
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.page-heading h1 {
+  font-size: 24px;
+  margin: 0;
+  font-weight: 800;
+}
+
+.page-heading p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ==============================
+   Buttons
+============================== */
+
+.action-btn {
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 18px;
+  background: var(--blue);
+  color: #456D82;
+  font-weight: 700;
+  box-shadow: 0 5px 14px #A9DDF244;
+  transition: .2s;
+}
+
+.action-btn:hover {
+  background: #8CCBE8;
+}
+
+.action-btn.secondary {
+  background: #FFFFFF;
+  color: var(--deep);
+  border: 1px solid #F3C9D9;
+  box-shadow: none;
+}
+
+.action-btn.secondary:hover {
+  background: #FFF1F6;
+}
+
+/* ==============================
+   Hero Section
+============================== */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(115deg, #EBE4C2, #FFF9D9 75%);
+  border: 1px solid #EAE1BB;
+  border-radius: 22px;
+  padding: 28px 30px;
+  margin-bottom: 22px;
+  min-height: 175px;
+}
+
+.hero-copy {
+  max-width: 68%;
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: 25px;
+  margin: 7px 0;
+  color: #A87936;
+}
+
+.hero p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.hero-art {
+  position: absolute;
+  inset-inline-end: 35px;
+  top: 15px;
+  font-size: 95px;
+  color: #F2B6CE;
+  opacity: .55;
+}
+
+.hero-kicker,
+.hero-tag {
+  display: inline-block;
+  color: var(--deep);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.hero-tag {
+  margin-top: 15px;
+  background: #FFFFFF;
+  border: 1px solid #F3D6A9;
+  border-radius: 30px;
+  padding: 4px 11px;
+}
+
+/* ==============================
+   Statistics Cards
+============================== */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.stat-card,
+.panel,
+.child-card,
+.content-card,
+.card,
+.page-panel {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.stat-card {
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.stat-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--blue);
+  color: var(--blue-dark);
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+}
+
+.stat-card:nth-child(2) .stat-icon {
+  background: var(--green);
+  color: var(--green-dark);
+}
+
+.stat-card:nth-child(3) .stat-icon {
+  background: #FFF0DF;
+  color: var(--orange-dark);
+}
+
+.stat-card:nth-child(4) .stat-icon {
+  background: var(--light);
+  color: var(--deep);
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ==============================
+   Dashboard
+============================== */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 18px;
+}
+
+.panel,
+.content-card,
+.card,
+.page-panel {
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.panel h2,
+.content-card h2,
+.card h2,
+.page-panel h2 {
+  font-size: 16px;
+  margin: 0 0 14px;
+}
+
+.panel-head,
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.panel-head h2,
+.section-head h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.text-link {
+  color: var(--deep);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.stack {
+  display: grid;
+  align-content: start;
+  gap: 0;
+}
+
+/* ==============================
+   Children Cards
+============================== */
+
+.child-grid,
+.child-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.child-card {
+  padding: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.child-card h3 {
+  font-size: 14px;
+  margin: 0;
+}
+
+.child-card p {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 2px 0;
+}
+
+.child-cards .child-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 10px;
+}
+
+.child-cards .child-card .avatar {
+  grid-row: span 2;
+}
+
+.child-cards .child-card .action-btn {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+}
+
+.child-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: var(--green);
+  color: var(--green-dark);
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+}
+
+.add-child-tile {
+  min-height: 120px;
+  border: 1px dashed #A9DDF2;
+  border-radius: 16px;
+  background: #F1FAFE;
+  color: #568DA8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.add-child-tile:hover {
+  background: #EFF8E9;
+  border-color: #A9CFA5;
+  color: var(--green-dark);
+}
+
+.add-child-tile small {
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.plus-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--blue);
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+}
+
+/* ==============================
+   Lists and Notifications
+============================== */
+
+.list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #F4EDF1;
+}
+
+.list-row:last-child {
+  border-bottom: 0;
+}
+
+.list-row strong {
+  font-size: 12px;
+}
+
+.list-row small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.pill,
+.badge {
+  display: inline-block;
+  border-radius: 30px;
+  background: var(--light);
+  color: var(--deep);
+  padding: 3px 10px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.notification-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+
+.notification-item:last-child {
+  border-bottom: 0;
+}
+
+.notification-item .muted {
+  margin-inline-start: auto;
+}
+
+/* ==============================
+   Toolbar and Search
+============================== */
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.search-input {
+  border: 1px solid #E9DFE6;
+  border-radius: 11px;
+  padding: 9px 12px;
+  min-width: 150px;
+  max-width: 210px;
+  outline: none;
+  background: #FFFFFF;
+}
+
+.search-input:focus {
+  border-color: var(--blue-dark);
+  box-shadow: 0 0 0 3px #A9DDF233;
+}
+
+/* ==============================
+   Forms
+============================== */
+
+.field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  border: 1px solid #E9DFE6;
+  border-radius: 11px;
+  padding: 10px 12px;
+  background: #FFFFFF;
+  outline: none;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  border-color: var(--blue-dark);
+  box-shadow: 0 0 0 3px #A9DDF233;
+}
+
+.field textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+/* ==============================
+   Empty State
+============================== */
+
+.empty-state {
+  text-align: center;
+  padding: 34px 15px;
+  color: var(--muted);
+}
+
+.empty-state strong {
+  display: block;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+
+.empty-state h3 {
+  margin: 4px 0;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.empty-state p {
+  font-size: 11px;
+  margin: 0;
+}
+
+.empty-icon {
+  font-size: 30px;
+  color: var(--pink);
+  margin-bottom: 6px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* ==============================
+   Tables
+============================== */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+th,
+td {
+  padding: 12px;
+  text-align: start;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  color: var(--muted);
+  font-weight: 700;
+  background: #FFF9DD;
+}
+
+/* ==============================
+   Modal
+============================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: #514A4566;
+  z-index: 100;
+  display: none;
+  place-items: center;
+  padding: 18px;
+}
+
+.modal-backdrop.show {
+  display: grid;
+}
+
+.modal {
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: 22px;
+  width: min(100%, 480px);
+  max-height: 90vh;
+  overflow: auto;
+  box-shadow: 0 20px 70px #2B102533;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.modal-head h2 {
+  font-size: 17px;
+  margin: 0;
+}
+
+.close-btn {
+  border: 0;
+  background: var(--light);
+  color: var(--deep);
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 22px;
+}
+
+.action-row {
+  display: flex;
+  gap: 10px;
+}
+
+/* ==============================
+   Toast
+============================== */
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  inset-inline-end: 22px;
+  background: #514A45;
+  color: #FFFFFF;
+  padding: 12px 18px;
+  border-radius: 12px;
+  z-index: 120;
+  box-shadow: var(--shadow);
+}
+
+/* ==============================
+   Login Screen
+============================== */
+
+.login-wrap {
+  position: relative;
+  z-index: 6;
+  width: min(92%, 420px);
+  margin: 7vh auto;
+  background: #FFFFFF;
+  padding: 30px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.login-wrap h1 {
+  font-size: 22px;
+  margin: 22px 0 4px;
+}
+
+.login-wrap > p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  color: #C7799C;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.notice {
+  background: #FFF0DF;
+  border: 1px solid var(--orange);
+  color: #986B42;
+  padding: 13px 16px;
+  border-radius: 13px;
+  font-size: 11px;
+  margin-top: 12px;
+}
+
+/* ==============================
+   Floating Balloons
+============================== */
+
+@keyframes balloonFloat {
+  0% {
+    transform: translateY(0) rotate(-6deg);
+  }
+
+  50% {
+    transform: translateY(-24px) rotate(6deg);
+  }
+
+  100% {
+    transform: translateY(0) rotate(-6deg);
+  }
+}
+
+@keyframes balloonFloatReverse {
+  0% {
+    transform: translateY(0) rotate(5deg);
+  }
+
+  50% {
+    transform: translateY(-30px) rotate(-5deg);
+  }
+
+  100% {
+    transform: translateY(0) rotate(5deg);
+  }
+}
+
+body:has(#loginScreen:not(.hidden))::before,
+body:has(#loginScreen:not(.hidden))::after {
+  position: fixed;
+  pointer-events: none;
+  z-index: 5;
+  font-size: 55px;
+  line-height: 1.5;
+  white-space: pre;
+}
+
+body:has(#loginScreen:not(.hidden))::before {
+  content: "🎈";
+  top: 12%;
+  left: 6%;
+  animation: balloonFloat 4s ease-in-out infinite;
+}
+
+body:has(#loginScreen:not(.hidden))::after {
+  content: "🎈";
+  bottom: 12%;
+  right: 6%;
+  animation: balloonFloatReverse 4.5s ease-in-out infinite;
+}
+
+/* ==============================
+   Responsive Design
+============================== */
+
+@media (max-width: 1050px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .top-search {
+    display: none;
+  }
+
+  .main-content {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 760px) {
+  .sidebar {
+    transform: translateX(110%);
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+    transition: transform .2s;
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0) !important;
+  }
+
+  .main-column {
+    margin-inline-start: 0;
+  }
+
+  .topbar {
+    height: 66px;
+    padding: 0 14px;
+  }
+
+  .main-content {
+    padding: 20px 14px;
+  }
+
+  .app-footer {
+    padding: 15px;
+  }
+
+  .mobile-menu {
+    display: grid;
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: #1E102044;
+    z-index: 35;
+    border: 0;
+  }
+
+  .topbar-actions {
+    gap: 8px;
+  }
+
+  .user-menu span:not(.avatar),
+  .topbar-divider {
+    display: none;
+  }
+
+  .hero {
+    padding: 22px;
+  }
+
+  .hero-art {
+    display: none;
+  }
+
+  .hero-copy {
+    max-width: 100%;
+  }
+
+  .dashboard-grid {
+    display: block;
+  }
+
+  .child-grid,
+  .child-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .toolbar .action-row {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .search-input {
+    flex: 1;
+    max-width: none;
+  }
+
+  body:has(#loginScreen:not(.hidden))::before,
+  body:has(#loginScreen:not(.hidden))::after {
+    font-size: 38px;
+  }
+}
+
+@media (max-width: 420px) {
+  .stats-grid {
+    gap: 9px;
+  }
+
+  .stat-card {
+    padding: 11px;
+  }
+
+  .stat-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .stat-value {
+    font-size: 20px;
+  }
+
+  .topbar-actions {
+    gap: 5px;
+  }
+
+  .language-button {
+    padding: 7px;
+  }
+
+  .top-crumb {
+    font-size: 11px;
+  }
+}
+
+/* Respect reduced motion settings */
+@media (prefers-reduced-motion: reduce) {
+  body:has(#loginScreen:not(.hidden))::before,
+  body:has(#loginScreen:not(.hidden))::after {
+    animation: none;
+  }
+}
+/* Floating Balloons */
+
+.balloons {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.balloon {
+  position: absolute;
+  font-size: 55px;
+  animation: balloonMove 4s ease-in-out infinite;
+}
+
+.balloon-pink {
+  top: 15%;
+  left: 7%;
+  animation-delay: 0s;
+}
+
+.balloon-blue {
+  top: 65%;
+  left: 12%;
+  animation-delay: 1s;
+}
+
+.balloon-orange {
+  top: 18%;
+  right: 8%;
+  animation-delay: 1.5s;
+}
+
+.balloon-green {
+  top: 68%;
+  right: 12%;
+  animation-delay: 2s;
+}
+
+@keyframes balloonMove {
+  0%, 100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+
+  50% {
+    transform: translateY(-30px) rotate(8deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .balloon {
+    font-size: 35px;
+  }
+}
+
+/* ==============================
+   AI Child Development Analysis
+============================== */
+
+.ai-intro {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  margin: 0 0 18px;
+  border: 1px solid #D9EBCF;
+  border-radius: 18px;
+  background: linear-gradient(110deg, #F0F8E9, #F8FCF2);
+}
+.ai-intro-icon {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: #D8EED5;
+  color: #719B72;
+  font-size: 27px;
+}
+.ai-intro strong { color: #638A64; font-size: 14px; }
+.ai-intro p { margin: 2px 0 0; color: var(--muted); font-size: 11px; }
+.ai-panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  margin-bottom: 18px;
+}
+.ai-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.ai-section-title h2 { margin: 2px 0 0; font-size: 16px; }
+.ai-kicker {
+  color: var(--deep);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+.ai-score {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: #FFF2A8;
+  color: #9A7835;
+  font-size: 18px;
+  font-weight: 800;
+}
+.ai-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 0 16px;
+}
+.ai-rating-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 12px;
+}
+.ai-rating-intro strong { font-size: 13px; }
+.ai-rating-intro small, .ai-range-labels { color: var(--muted); font-size: 10px; }
+.ai-skill-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.ai-skill-field {
+  padding: 14px;
+  border: 1px solid #EEE5D9;
+  border-radius: 14px;
+  background: #FFFEFA;
+}
+.ai-skill-title, .ai-result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+.ai-skill-title strong { color: var(--deep); font-size: 11px; }
+.ai-range { width: 100%; accent-color: #86B9CF; margin: 13px 0 4px; }
+.ai-range-labels { display: flex; justify-content: space-between; }
+.ai-summary { color: var(--muted); font-size: 12px; margin: 0 0 16px; }
+.ai-skill-results { display: grid; gap: 14px; }
+.ai-result-head { margin-bottom: 7px; }
+.ai-result-head strong { color: var(--green-dark); font-size: 10px; }
+.ai-track {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #F2EEE7;
+}
+.ai-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg,#BDE7FA,#9DCFAE);
+}
+.ai-notice, .ai-disclaimer {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #FFF5E9;
+  border: 1px solid #F6D9B8;
+  color: #946C46;
+  font-size: 11px;
+}
+.ai-activity-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px;
+}
+.ai-activity-card {
+  border: 1px solid #EDE6D9;
+  background: #FFFEFA;
+  border-radius: 15px;
+  padding: 15px;
+}
+.ai-activity-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: #FCE7F0;
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+.ai-activity-tag {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 3px 8px;
+  background: #EAF5F9;
+  color: #679DB5;
+  font-size: 9px;
+  font-weight: 700;
+}
+.ai-activity-card h3 { font-size: 13px; margin: 8px 0 4px; }
+.ai-activity-card p { color: var(--muted); font-size: 11px; margin: 0 0 10px; }
+.ai-activity-card small { color: var(--green-dark); font-size: 10px; font-weight: 700; }
+.ai-footnote { margin: 12px 0 0; color: var(--muted); font-size: 10px; }
+.ai-history-chart {
+  min-height: 190px;
+  display: flex;
+  align-items: end;
+  justify-content: space-around;
+  gap: 12px;
+  padding: 18px 10px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.ai-chart-column {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  gap: 6px;
+  height: 170px;
+}
+.ai-chart-value { font-size: 10px; color: var(--deep); font-weight: 800; }
+.ai-chart-bar {
+  width: min(42px,70%);
+  height: 118px;
+  display: flex;
+  align-items: end;
+  overflow: hidden;
+  border-radius: 10px 10px 3px 3px;
+  background: #F4F0E7;
+}
+.ai-chart-bar span {
+  display: block;
+  width: 100%;
+  min-height: 3px;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg,#BDE7FA,#D8EED5);
+}
+.ai-chart-column small { font-size: 9px; color: var(--muted); white-space: nowrap; }
+.ai-history-list { display: grid; gap: 7px; margin-top: 14px; }
+.ai-history-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #FFFEFA;
+  font-size: 11px;
+}
+.ai-history-item strong { margin-inline-start: auto; color: var(--deep); }
+.ai-history-item small { color: var(--muted); }
+.ai-empty-panel { text-align: center; padding: 34px 18px; }
+.ai-empty-icon { font-size: 40px; margin-bottom: 8px; }
+.ai-empty-panel h2 { margin: 0 0 6px; }
+.ai-empty-panel p { color: var(--muted); font-size: 12px; margin: 0 auto 16px; max-width: 520px; }
+.ai-decor { font-size: 25px; color: #D8B96D; }
+
+@media (max-width: 760px) {
+  .ai-form-grid, .ai-skill-grid, .ai-activity-grid { grid-template-columns: 1fr; }
+  .ai-rating-intro { align-items: flex-start; flex-direction: column; }
+  .ai-history-chart { gap: 5px; }
+  .ai-chart-column small { font-size: 8px; }
+  .ai-panel { padding: 15px; }
+}
+/* Symptom analysis result styles */
+
+.risk-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.risk-low {
+  background: #e4f5e9;
+  color: #267344;
+}
+
+.risk-medium {
+  background: #fff2d5;
+  color: #946200;
+}
+
+.risk-high {
+  background: #fde5e5;
+  color: #b42318;
+}
+
+.risk-unknown {
+  background: #eeeeee;
+  color: #666666;
+}
+
+.ai-history-item {
+  margin-bottom: 18px;
+  padding: 20px;
+  border: 1px solid #e8e8e8;
+  border-radius: 14px;
+}
+
+.symptom-result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.symptom-result-header small {
+  display: block;
+  margin-top: 5px;
+  color: #888;
+}
+
+.symptom-description {
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+.symptom-analysis-sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 15px;
+}
+
+.symptom-analysis-section {
+  padding: 15px;
+  border-radius: 12px;
+  background: #f8f7fa;
+}
+
+.symptom-analysis-section h4 {
+  margin: 0 0 10px;
+}
+
+.symptom-analysis-section p {
+  line-height: 1.9;
+  margin: 0;
+  white-space: normal;
+}
+
+.symptom-emergency-warning {
+  padding: 13px;
+  margin: 12px 0;
+  border-radius: 10px;
+  background: #fde5e5;
+  color: #a51d1d;
+  line-height: 1.8;
+}
+
+@media (max-width: 650px) {
+  .symptom-analysis-sections {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* SUNY - Symptom Analysis Redesign */
+
+.symptom-form-panel,
+.symptom-history-panel {
+  border-radius: 18px;
+}
+
+.symptom-step {
+  color: var(--text-muted, #858585);
+  font-size: 12px;
+}
+
+.field-hint {
+  color: var(--text-muted, #858585);
+  font-size: 12px;
+  margin: 5px 0 12px;
+}
+
+.symptom-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.symptom-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--border, #e8e8e8);
+  border-radius: 12px;
+  background: var(--card, #fff);
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.symptom-option:hover {
+  border-color: #d58bb2;
+  background: #fff8fc;
+}
+
+.symptom-option input {
+  accent-color: #bd6e9a;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.symptom-option span {
+  font-size: 13px;
+}
+
+.symptom-notice {
+  margin-top: 16px;
+  border-radius: 14px;
+  font-size: 13px;
+}
+
+.symptom-history-panel {
+  margin-top: 20px;
+}
+
+.symptom-history-card {
+  padding: 17px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border, #e8e8e8);
+  border-radius: 14px;
+  background: var(--card, #fff);
+}
+
+.symptom-history-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.symptom-history-top > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.symptom-history-top small {
+  color: var(--text-muted, #858585);
+  font-size: 11px;
+}
+
+.symptom-history-card > p {
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 8px 0 0;
+}
+
+.risk-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 13px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.risk-low {
+  color: #18794e;
+  background: #e7f6ed;
+}
+
+.risk-medium {
+  color: #98620b;
+  background: #fff3d9;
+}
+
+.risk-high {
+  color: #b42318;
+  background: #fde9e7;
+}
+
+.risk-unknown {
+  color: #666;
+  background: #eee;
+}
+
+@media (max-width: 700px) {
+  .symptom-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .symptom-history-top {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 420px) {
+  .symptom-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+.risk-meter {
+  width: 100%;
+  height: 9px;
+  background: #eeeeee;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 12px 0 16px;
+}
+
+.risk-meter span {
+  display: block;
+  height: 100%;
+  border-radius: 20px;
+  transition: width .3s ease;
+}
+
+.risk-meter .risk-low {
+  background: #36a879;
+}
+
+.risk-meter .risk-medium {
+  background: #e6a23c;
+}
+
+.risk-meter .risk-high {
+  background: #dc5b5b;
+}
+
+.analysis-factors {
+  margin-top: 16px;
+}
+
+.analysis-factors > strong,
+.analysis-summary > strong {
+  font-size: 13px;
+}
+
+.factor-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.factor-tags span {
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: #f5f1f5;
+  color: #665563;
+  font-size: 11px;
+}
+
+.analysis-summary {
+  margin-top: 16px;
+  padding: 13px;
+  border-radius: 12px;
+  background: #faf7fa;
+}
+
+.analysis-summary p {
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 7px 0 0;
+}
+
+/* =====================================
+   SUNY - Updated App Shell
+===================================== */
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Cairo', 'Tajawal', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Main layout */
+.app-shell {
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 272px;
+  padding: 28px 18px;
+  background: var(--surface);
+  border-inline-end: 1px solid var(--line);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.main-column {
+  margin-inline-start: 272px;
+  min-width: 0;
+}
+
+/* Logo */
+.brand {
+  padding: 0 8px 28px;
+}
+
+.logo {
+  gap: 10px;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.logo > span:first-child {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #F8C65E, #F2A94F);
+  color: #FFFFFF;
+  font-size: 25px;
+}
+
+.logo small {
+  font-size: 11px;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+/* Sidebar navigation */
+.workspace-label {
+  color: var(--muted);
+  font-size: 11px;
+  padding: 0 12px 12px;
+}
+
+#navigation {
+  gap: 5px;
+}
+
+.nav-item {
+  min-height: 52px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  gap: 12px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  position: relative;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.nav-symbol {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #F7F1EA;
+  color: var(--ink);
+  font-size: 17px;
+}
+
+.nav-item:hover {
+  background: #FDFAF6;
+  color: var(--rose);
+}
+
+.nav-item.active {
+  background: var(--rose-soft);
+  color: var(--rose);
+  font-weight: 700;
+}
+
+.nav-item.active .nav-symbol {
+  background: var(--rose);
+  color: #FFFFFF;
+}
+
+.nav-item.active::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: -18px;
+  top: 12px;
+  bottom: 12px;
+  width: 4px;
+  border-radius: 4px;
+  background: var(--rose);
+}
+
+/* Privacy card */
+.privacy-card {
+  background: var(--sage-soft);
+  border: 0;
+  border-radius: 16px;
+  padding: 16px;
+  color: #477B5C;
+  margin-bottom: 14px;
+}
+
+.privacy-card strong {
+  font-size: 12px;
+}
+
+.privacy-card p,
+.privacy-card a {
+  font-size: 11px;
+  color: #477B5C;
+}
+
+/* Top bar */
+.topbar {
+  height: 84px;
+  padding: 0 36px;
+  background: transparent;
+  border: 0;
+  backdrop-filter: none;
+  position: relative;
+}
+
+.top-crumb {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.topbar-actions {
+  gap: 12px;
+}
+
+.top-search {
+  width: 340px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 14px;
+  font-size: 13px;
+}
+
+.language-button {
+  min-height: 44px;
+  padding: 0 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.icon-button {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.notification-bell #unreadBadge {
+  background: var(--rose);
+  color: #FFFFFF;
+}
+
+.avatar {
+  background: var(--rose-soft);
+  color: var(--rose);
+}
+
+/* Main content */
+.main-content {
+  padding: 24px 36px 40px;
+  max-width: none;
+}
+
+.page-heading {
+  margin-bottom: 24px;
+}
+
+.page-heading h1 {
+  color: var(--ink);
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.page-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Shared cards */
+.panel,
+.content-card,
+.card,
+.page-panel,
+.stat-card,
+.child-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* Buttons */
+.action-btn {
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: var(--radius-ctl);
+  background: var(--rose);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 8px 18px -8px var(--rose);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.action-btn:hover {
+  background: var(--rose);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px -8px var(--rose);
+}
+
+.action-btn.secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+/* Focus */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(217,100,138,.3);
+  outline-offset: 2px;
+}
+
+/* Footer */
+.app-footer {
+  color: var(--muted);
+  border-color: var(--line);
+  padding-inline: 36px;
+}
+
+/* Tablet and mobile shell */
+@media (max-width: 1050px) {
+  .sidebar {
+    width: 76px;
+    padding: 20px 10px;
+  }
+
+  .sidebar .logo small,
+  .sidebar .logo > span:last-child,
+  .workspace-label,
+  .nav-item > span:last-child,
+  .privacy-card,
+  .sidebar-bottom .nav-item > span:last-child {
+    display: none;
+  }
+
+  .brand {
+    padding-inline: 6px;
+  }
+
+  .nav-item {
+    justify-content: center;
+    padding: 10px;
+  }
+
+  .nav-symbol {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .main-column {
+    margin-inline-start: 76px;
+  }
+
+  .topbar {
+    padding-inline: 24px;
+  }
+
+  .main-content {
+    padding-inline: 24px;
+  }
+}
+
+@media (max-width: 760px) {
+  .sidebar {
+    width: 272px;
+    padding: 24px 18px;
+  }
+
+  .sidebar .logo small,
+  .sidebar .logo > span:last-child,
+  .workspace-label,
+  .nav-item > span:last-child,
+  .privacy-card,
+  .sidebar-bottom .nav-item > span:last-child {
+    display: revert;
+  }
+
+  .nav-item {
+    justify-content: flex-start;
+    padding: 11px 14px;
+  }
+
+  .nav-symbol {
+    flex-basis: 30px;
+    width: 30px;
+    height: 30px;
+  }
+
+  .main-column {
+    margin-inline-start: 0;
+  }
+
+  .topbar {
+    height: 66px;
+    padding-inline: 14px;
+  }
+
+  .main-content {
+    padding: 20px 16px 32px;
+  }
+
+  .top-search {
+    display: none;
+  }
+
+  .app-footer {
+    padding-inline: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* =====================================
+   Children Page - SUNY
+===================================== */
+
+.children-heading {
+  margin-bottom: 24px;
+}
+
+.children-page-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.child-profile-card {
+  min-width: 0;
+  min-height: 290px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.child-profile-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px -20px rgba(120,80,60,.35);
+}
+
+.child-profile-avatar {
+  width: 84px;
+  height: 84px;
+  flex: 0 0 84px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--rose-soft);
+  color: var(--rose);
+  font-size: 34px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.child-profile-card:nth-child(even) .child-profile-avatar {
+  background: var(--sky-soft);
+  color: var(--sky);
+}
+
+.child-profile-card h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.child-profile-age {
+  margin: 2px 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.child-profile-badges {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 28px;
+  margin-bottom: 12px;
+}
+
+.child-profile-badge {
+  padding: 4px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.child-profile-badge.sage {
+  background: var(--sage-soft);
+  color: #39865A;
+}
+
+.child-profile-badge.sun {
+  background: var(--sun-soft);
+  color: #A87517;
+}
+
+.child-profile-appointment {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0 0 10px;
+}
+
+.child-profile-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.child-view-button {
+  flex: 1;
+  min-width: 0;
+}
+
+.child-delete-button {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: var(--muted);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.child-delete-button:hover {
+  background: var(--rose-soft);
+  color: var(--rose);
+}
+
+.child-profile-add {
+  min-height: 290px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 24px;
+  border: 2px dashed #E8CFE0;
+  border-radius: 20px;
+  background: #FEF9FC;
+  color: var(--rose);
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.child-profile-add:hover {
+  background: var(--rose-soft);
+  border-color: var(--rose);
+}
+
+.child-profile-add-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--rose-soft);
+  font-size: 28px;
+}
+
+.child-profile-add strong {
+  font-size: 15px;
+}
+
+.child-profile-add small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 1050px) {
+  .children-page-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .children-page-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .child-profile-card,
+  .child-profile-add {
+    min-height: 260px;
+  }
+}
+
+/* =====================================
+   Health Records Page
+===================================== */
+
+.health-records-heading {
+  margin-bottom: 20px;
+}
+
+.health-record-filters {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.health-filter {
+  min-width: 66px;
+  min-height: 38px;
+  padding: 7px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 150ms ease;
+}
+
+.health-filter:hover {
+  border-color: var(--rose);
+  color: var(--rose);
+}
+
+.health-filter.active {
+  background: var(--rose-soft);
+  border-color: var(--rose-soft);
+  color: var(--rose);
+}
+
+.health-records-panel {
+  padding: 14px 18px 18px;
+  border-radius: 20px;
+}
+
+.health-records-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.health-records-table thead {
+  background: #F8F2EA;
+}
+
+.health-records-table th {
+  padding: 14px 16px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: start;
+  white-space: nowrap;
+}
+
+.health-records-table th:first-child {
+  border-start-start-radius: 12px;
+  border-end-start-radius: 12px;
+}
+
+.health-records-table th:last-child {
+  border-start-end-radius: 12px;
+  border-end-end-radius: 12px;
+}
+
+.health-records-table td {
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 14px;
+  text-align: start;
+}
+
+.health-records-table tbody tr:hover {
+  background: #FDFAF6;
+}
+
+.health-records-table td strong {
+  font-weight: 700;
+}
+
+.health-child-tag {
+  display: inline-flex;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: var(--rose-soft);
+  color: var(--rose);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.health-record-delete {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: var(--muted);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.health-record-delete:hover {
+  background: var(--rose-soft);
+  color: var(--rose);
+}
+
+.health-record-count {
+  margin: 14px 4px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .health-records-panel {
+    padding: 10px;
+  }
+
+  .health-records-table th,
+  .health-records-table td {
+    padding: 12px 10px;
+    font-size: 13px;
+  }
+}
+#recordChildField[hidden] {
+  display: none !important;
+}
+
+#recordChild {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #FDFAF6;
+  color: var(--ink);
+  font: inherit;
+}
+
+#recordChild:focus {
+  border-color: var(--rose);
+  outline: 3px solid rgba(217,100,138,.15);
+}
+
+/* SUNY Vaccinations Page */
+
+.suny-vaccine-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0 30px;
+}
+
+.suny-vaccine-stat {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 17px;
+  box-shadow: var(--shadow-card);
+}
+
+.suny-vaccine-stat strong {
+  display: block;
+  font-size: 23px;
+  color: var(--ink);
+}
+
+.suny-vaccine-stat small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.suny-vaccine-stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.suny-vaccine-stat-icon.rose {
+  background: var(--rose-soft);
+  color: var(--rose);
+}
+
+.suny-vaccine-stat-icon.sage {
+  background: var(--sage-soft);
+  color: var(--sage);
+}
+
+.suny-vaccine-stat-icon.sky {
+  background: var(--sky-soft);
+  color: var(--sky);
+}
+
+.suny-vaccine-section-title {
+  margin: 25px 0 16px;
+}
+
+.suny-vaccine-section-title h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 19px;
+}
+
+.suny-vaccine-section-title p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.suny-vaccine-child {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 21px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-card);
+}
+
+.suny-vaccine-child-head {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex-wrap: wrap;
+  padding-bottom: 17px;
+  border-bottom: 1px solid var(--line);
+}
+
+.suny-vaccine-avatar {
+  width: 49px;
+  height: 49px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: var(--rose-soft);
+  font-size: 23px;
+}
+
+.suny-vaccine-child-info {
+  flex: 1;
+}
+
+.suny-vaccine-child-head h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 17px;
+}
+
+.suny-vaccine-child-head p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.suny-vaccine-child-tag {
+  background: var(--sky-soft);
+  color: var(--sky);
+  padding: 7px 12px;
+  border-radius: 30px;
+  font-size: 11px;
+}
+
+.suny-vaccine-timeline {
+  padding-top: 5px;
+}
+
+.suny-vaccine-visit {
+  background: #FDFAF6;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  margin-top: 14px;
+}
+
+.suny-vaccine-visit-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.suny-vaccine-age {
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.suny-vaccine-date {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 7px 0 0;
+}
+
+.suny-vaccine-status {
+  border-radius: 30px;
+  padding: 6px 11px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.suny-vaccine-status.completed {
+  background: var(--sage-soft);
+  color: #43815D;
+}
+
+.suny-vaccine-status.upcoming {
+  background: var(--sky-soft);
+  color: #397DA8;
+}
+
+.suny-vaccine-status.review {
+  background: var(--sun-soft);
+  color: #98701F;
+}
+
+.suny-vaccine-dose-list {
+  display: grid;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.suny-vaccine-dose {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.suny-vaccine-dose:hover {
+  border-color: var(--rose);
+}
+
+.suny-vaccine-dose input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--sage);
+  flex-shrink: 0;
+}
+
+.suny-vaccine-dose-name {
+  flex: 1;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.suny-vaccine-dose-name small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+.suny-vaccine-dose-state {
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.suny-vaccine-dose.is-done {
+  background: var(--sage-soft);
+  border-color: #D4EBDD;
+}
+
+.suny-vaccine-dose.is-done .suny-vaccine-dose-state {
+  color: #43815D;
+}
+
+.suny-vaccine-visit-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.suny-vaccine-progress-track {
+  flex: 1;
+  height: 7px;
+  background: var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.suny-vaccine-progress-track span {
+  display: block;
+  height: 100%;
+  background: var(--sage);
+  border-radius: 20px;
+  transition: width .25s ease;
+}
+
+.suny-vaccine-visit-progress small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.suny-vaccine-warning {
+  background: var(--sun-soft);
+  color: #8B681E;
+  padding: 13px;
+  border-radius: 12px;
+  font-size: 13px;
+  margin: 15px 0;
+}
+
+.suny-vaccine-empty {
+  padding: 35px 20px;
+}
+
+.suny-vaccine-empty > span {
+  font-size: 38px;
+}
+
+.suny-vaccine-empty h2 {
+  color: var(--ink);
+}
+
+.suny-vaccine-empty p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.suny-vaccine-disclaimer {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  padding: 15px;
+  background: var(--sun-soft);
+  border-radius: 14px;
+  margin: 22px 0 13px;
+}
+
+.suny-vaccine-disclaimer p {
+  margin: 0;
+  color: #80621F;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.suny-vaccine-source {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.suny-vaccine-source a {
+  color: var(--rose);
+  text-decoration: none;
+}
+
+.suny-vaccine-source a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 650px) {
+  .suny-vaccine-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .suny-vaccine-child {
+    padding: 15px;
+  }
+
+  .suny-vaccine-child-tag {
+    margin-right: auto;
+  }
+
+  .suny-vaccine-dose {
+    flex-wrap: wrap;
+  }
+}
+
+/* SUNY - Vaccinations page design */
+
+.suny-vaccine-heading {
+  margin-bottom: 18px;
+}
+
+.suny-vaccine-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.suny-vaccine-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--sun-soft);
+  color: #95691B;
+  border-radius: 15px;
+  padding: 14px 17px;
+  margin-bottom: 20px;
+  font-size: 12px;
+}
+
+.suny-vaccine-notice p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.suny-vaccine-child {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 23px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.suny-vaccine-child-summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.suny-vaccine-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--rose-soft);
+  color: var(--rose);
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.suny-vaccine-child-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.suny-vaccine-child-info h2 {
+  color: var(--ink);
+  font-size: 17px;
+  margin: 0 0 5px;
+}
+
+.suny-vaccine-child-info p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+.suny-vaccine-percentage {
+  color: var(--sage);
+  font-size: 27px;
+  font-weight: 800;
+  direction: ltr;
+}
+
+.suny-vaccine-progress-track {
+  height: 10px;
+  background: #F2ECE5;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0 0;
+}
+
+.suny-vaccine-progress-track span {
+  display: block;
+  height: 100%;
+  background: var(--sage);
+  border-radius: 20px;
+  transition: width .3s ease;
+}
+
+.suny-vaccine-progress-caption {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 7px;
+  text-align: end;
+}
+
+.suny-vaccine-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.suny-vaccine-visit {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 22px;
+  box-shadow: var(--shadow-card);
+}
+
+.suny-vaccine-visit-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 17px;
+}
+
+.suny-vaccine-age {
+  background: var(--sage-soft);
+  color: #43815D;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.suny-vaccine-age.future {
+  background: var(--sky-soft);
+  color: var(--sky);
+}
+
+.suny-vaccine-date {
+  color: var(--muted);
+  font-size: 12px;
+  direction: ltr;
+}
+
+.suny-vaccine-dose-list {
+  display: grid;
+  gap: 0;
+}
+
+.suny-vaccine-dose {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 2px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.suny-vaccine-dose:last-child {
+  border-bottom: 0;
+}
+
+.suny-vaccine-dose input {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #DECED8;
+  border-radius: 8px;
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.suny-vaccine-dose input:checked {
+  background: var(--sage);
+  border-color: var(--sage);
+}
+
+.suny-vaccine-dose input:checked::after {
+  content: "✓";
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.suny-vaccine-dose-name {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.suny-vaccine-dose-name small {
+  display: none;
+}
+
+.suny-vaccine-dose-state {
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  border-radius: 20px;
+  padding: 5px 11px;
+}
+
+.suny-vaccine-dose-state.done {
+  color: #43815D;
+  background: var(--sage-soft);
+}
+
+.suny-vaccine-dose-state.pending {
+  color: #A87517;
+  background: var(--sun-soft);
+}
+
+.suny-vaccine-dose.is-done .suny-vaccine-dose-name {
+  color: var(--muted);
+}
+
+.suny-vaccine-warning {
+  background: var(--sun-soft);
+  color: #95691B;
+  border-radius: 12px;
+  padding: 13px;
+  margin: 15px 0;
+  font-size: 12px;
+}
+
+.suny-vaccine-empty {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 35px 20px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.suny-vaccine-empty > span {
+  display: block;
+  font-size: 35px;
+  margin-bottom: 10px;
+}
+
+.suny-vaccine-empty h2 {
+  color: var(--ink);
+}
+
+.suny-vaccine-empty p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.suny-vaccine-source {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.suny-vaccine-source a {
+  color: var(--rose);
+  text-decoration: none;
+}
+
+@media (max-width: 800px) {
+  .suny-vaccine-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .suny-vaccine-child {
+    padding: 16px;
+  }
+
+  .suny-vaccine-visit {
+    padding: 16px;
+  }
+
+  .suny-vaccine-percentage {
+    font-size: 23px;
+  }
+
+  .suny-vaccine-dose-state {
+    font-size: 10px;
+    padding: 5px 8px;
+  }
+}
+
+/* SUNY - Medical Appointments */
+
+.suny-appointments-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.suny-appointments-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.suny-add-appointment {
+  flex-shrink: 0;
+  box-shadow: 0 7px 15px rgba(217, 100, 138, .2);
+}
+
+.suny-appointments-layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.suny-upcoming-panel,
+.suny-calendar-panel {
+  min-width: 0;
+  min-height: 305px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 23px;
+  box-shadow: var(--shadow-card);
+}
+
+.suny-appointments-panel-title h2,
+.suny-calendar-heading h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 17px;
+}
+
+.suny-appointments-list {
+  margin-top: 22px;
+}
+
+.suny-appointment-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  position: relative;
+  padding-bottom: 23px;
+}
+
+.suny-appointment-timeline {
+  width: 15px;
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-height: 55px;
+}
+
+.suny-appointment-timeline::after {
+  content: "";
+  position: absolute;
+  top: 13px;
+  bottom: -2px;
+  width: 2px;
+  background: var(--line);
+}
+
+.suny-appointment-timeline span {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--rose);
+  border: 3px solid var(--rose-soft);
+  position: relative;
+  z-index: 1;
+}
+
+.suny-appointment-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.suny-appointment-info h3 {
+  color: var(--ink);
+  font-size: 14px;
+  margin: 0 0 5px;
+}
+
+.suny-appointment-info p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+  margin: 0 0 4px;
+}
+
+.suny-appointment-info small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.suny-appointment-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+.suny-appointment-countdown {
+  color: var(--rose);
+  background: var(--rose-soft);
+  border-radius: 20px;
+  padding: 6px 11px;
+  font-size: 11px;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.suny-appointment-delete {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.suny-appointment-delete:hover {
+  color: #C34F62;
+  border-color: #E9B6C3;
+}
+
+.suny-appointment-empty {
+  text-align: center;
+  padding: 45px 12px;
+  color: var(--muted);
+}
+
+.suny-appointment-empty span {
+  display: block;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.suny-appointment-empty p {
+  font-size: 13px;
+  margin: 0 0 6px;
+}
+
+.suny-appointment-empty small {
+  font-size: 11px;
+}
+
+.suny-calendar-heading {
+  margin-bottom: 22px;
+}
+
+.suny-calendar-weekdays,
+.suny-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+  direction: ltr;
+}
+
+.suny-calendar-weekdays {
+  margin-bottom: 8px;
+}
+
+.suny-calendar-weekdays span {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 7px 0;
+}
+
+.suny-calendar-grid {
+  row-gap: 7px;
+}
+
+.suny-calendar-day {
+  min-height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.suny-calendar-day.today {
+  background: var(--rose);
+  color: white;
+  border-radius: 13px;
+  font-weight: 700;
+}
+
+.suny-calendar-day.has-event:not(.today)::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: var(--rose);
+  border-radius: 50%;
+  position: absolute;
+  bottom: 2px;
+}
+
+.suny-calendar-day.today.has-event::after {
+  background: white;
+}
+
+.suny-calendar-empty {
+  min-height: 39px;
+}
+
+.suny-calendar-legend {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 17px;
+}
+
+.suny-calendar-legend span {
+  width: 7px;
+  height: 7px;
+  background: var(--rose);
+  border-radius: 50%;
+}
+
+@media (max-width: 850px) {
+  .suny-appointments-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .suny-calendar-panel {
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 520px) {
+  .suny-upcoming-panel,
+  .suny-calendar-panel {
+    padding: 17px;
+  }
+
+  .suny-appointment-item {
+    flex-wrap: wrap;
+  }
+
+  .suny-appointment-actions {
+    align-items: flex-start;
+    margin-inline-start: 28px;
+  }
+}
+
+#appointmentChildField[hidden] {
+  display: none !important;
+}
+
+#appointmentChild {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #FDFAF6;
+  color: var(--ink);
+  font: inherit;
+}
+
+.suny-appointment-type {
+  display: inline-flex;
+  width: fit-content;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.suny-appointment-type.vaccine {
+  background: var(--sky-soft);
+  color: #397DA8;
+}
+
+.suny-appointment-type.medical {
+  background: var(--rose-soft);
+  color: var(--rose);
+}
+
+.suny-appointment-timeline.vaccine span {
+  background: var(--sky);
+  border-color: var(--sky-soft);
+}
+
+.suny-appointment-timeline.medical span {
+  background: var(--rose);
+  border-color: var(--rose-soft);
+}
+
+.suny-appointment-countdown.overdue {
+  background: var(--sun-soft);
+  color: #98701F;
+}
+
+.suny-appointment-date {
+  display: block;
+  margin-top: 5px;
+}
+
+.suny-appointments-panel-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+/* SUNY - Health Guides */
+
+.suny-guides-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 17px;
+}
+
+.suny-guide-add {
+  flex-shrink: 0;
+  box-shadow: 0 7px 15px rgba(217,100,138,.18);
+}
+
+.suny-guide-filters {
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 18px 0 20px;
+}
+
+.suny-guide-filter {
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 9px 20px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.suny-guide-filter.pink,
+.suny-guide-tag.pink {
+  background: var(--rose-soft);
+  color: var(--rose);
+}
+
+.suny-guide-filter.green,
+.suny-guide-tag.green {
+  background: var(--sage-soft);
+  color: #43815D;
+}
+
+.suny-guide-filter.blue,
+.suny-guide-tag.blue {
+  background: var(--sky-soft);
+  color: #397DA8;
+}
+
+.suny-guide-filter.purple,
+.suny-guide-tag.purple {
+  background: var(--lav-soft);
+  color: var(--lav);
+}
+
+.suny-guide-filter.active {
+  border-color: currentColor;
+  box-shadow: 0 3px 10px rgba(80,60,70,.08);
+}
+
+.suny-guides-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.suny-guide-card {
+  min-width: 0;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.suny-guide-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px -18px rgba(90,60,70,.3);
+}
+
+.suny-guide-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  font-size: 25px;
+  margin-bottom: 14px;
+}
+
+.suny-guide-icon.pink {
+  background: var(--rose-soft);
+}
+
+.suny-guide-icon.green {
+  background: var(--sage-soft);
+}
+
+.suny-guide-icon.blue {
+  background: var(--sky-soft);
+}
+
+.suny-guide-icon.purple {
+  background: var(--lav-soft);
+}
+
+.suny-guide-card h3 {
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0 0 5px;
+}
+
+.suny-guide-summary {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0 0 13px;
+}
+
+.suny-guide-details {
+  width: 100%;
+  margin-top: auto;
+}
+
+.suny-guide-details summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: var(--rose);
+  font-size: 12px;
+  cursor: pointer;
+  list-style: none;
+  padding: 7px 0;
+}
+
+.suny-guide-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.suny-guide-details summary span {
+  font-size: 19px;
+  transition: transform .2s ease;
+}
+
+.suny-guide-details[open] summary span {
+  transform: rotate(90deg);
+}
+
+.suny-guide-details p {
+  color: var(--muted);
+  background: #FDFAF6;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 12px;
+  line-height: 2;
+  margin: 5px 0 12px;
+}
+
+.suny-guide-card-footer {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.suny-guide-tag {
+  display: inline-flex;
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.suny-guide-delete {
+  border: 0;
+  background: transparent;
+  color: #B65D5D;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+}
+
+.suny-guide-empty {
+  grid-column: 1 / -1;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  text-align: center;
+  padding: 35px;
+  color: var(--muted);
+}
+
+.suny-guide-empty span {
+  font-size: 30px;
+}
+
+.suny-guide-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--sun-soft);
+  color: #95691B;
+  padding: 13px 16px;
+  border-radius: 14px;
+  margin-top: 22px;
+  font-size: 12px;
+}
+
+.suny-guide-note p {
+  margin: 0;
+  line-height: 1.8;
+}
+
+@media (max-width: 950px) {
+  .suny-guides-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .suny-guides-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .suny-guide-card {
+    padding: 19px;
+  }
+
+  .suny-guide-filters {
+    gap: 7px;
+  }
+
+  .suny-guide-filter {
+    padding: 8px 13px;
+  }
+}
+
+/* SUNY - Community Page */
+
+.suny-community-heading {
+  margin-bottom: 22px;
+}
+
+.suny-community-layout {
+  display: grid;
+  grid-template-columns: minmax(250px, .85fr) minmax(0, 1.4fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.suny-community-guidelines {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 22px;
+  box-shadow: var(--shadow-card);
+}
+
+.suny-community-guidelines h2 {
+  color: var(--ink);
+  font-size: 16px;
+  margin: 0 0 17px;
+}
+
+.suny-community-guidelines ul {
+  padding-inline-start: 20px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2.3;
+}
+
+.suny-community-main {
+  min-width: 0;
+}
+
+.suny-community-compose {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 23px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.suny-community-compose-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.suny-community-compose-row form {
+  flex: 1;
+  min-width: 0;
+}
+
+.suny-community-compose textarea {
+  min-height: 95px;
+  resize: vertical;
+  background: #FDFAF6;
+  border-color: var(--line);
+}
+
+.suny-community-compose-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.suny-community-post-types {
+  display: flex;
+  gap: 8px;
+}
+
+.suny-community-post-types span {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--sky-soft);
+  color: var(--sky);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.suny-community-post-types span:last-child {
+  background: var(--sage-soft);
+  color: #43815D;
+}
+
+.suny-community-posts {
+  display: grid;
+  gap: 16px;
+}
+
+.suny-community-post {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 21px;
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+
+.suny-community-post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.suny-community-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.suny-community-author strong,
+.suny-community-comment-body strong {
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.suny-community-author small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+.suny-community-post-text {
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 2;
+  white-space: pre-wrap;
+  margin: 17px 0;
+}
+
+.suny-community-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.suny-community-actions button {
+  border: 0;
+  background: transparent;
+  color: var(--rose);
+  font: inherit;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.suny-community-comments {
+  display: grid;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.suny-community-comment {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #FDFAF6;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 12px;
+}
+
+.suny-community-comment-avatar {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--rose-soft);
+  color: var(--rose);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.suny-community-comment-body {
+  min-width: 0;
+}
+
+.suny-community-comment-body p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+  margin: 5px 0 0;
+  white-space: pre-wrap;
+}
+
+.suny-comment-form {
+  display: flex;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.suny-comment-form input {
+  flex: 1;
+  min-width: 0;
+}
+
+.suny-comment-form button {
+  flex-shrink: 0;
+}
+
+@media (max-width: 850px) {
+  .suny-community-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .suny-community-guidelines {
+    order: 2;
+  }
+}
+
+@media (max-width: 520px) {
+  .suny-community-compose,
+  .suny-community-post,
+  .suny-community-guidelines {
+    padding: 16px;
+  }
+
+  .suny-community-compose-row {
+    gap: 9px;
+  }
+
+  .suny-community-compose-actions {
+    align-items: stretch;
+  }
+
+  .suny-comment-form {
+    flex-direction: column;
+  }
+
+  .suny-comment-form button {
+    align-self: flex-start;
+  }
+}
+
+/* SUNY Community - Layout Fix */
+
+.suny-community-layout {
+  display: grid !important;
+  grid-template-columns: minmax(260px, .85fr) minmax(0, 1.4fr) !important;
+  gap: 20px !important;
+  align-items: start !important;
+  direction: rtl;
+  width: 100%;
+}
+
+.suny-community-main {
+  width: 100%;
+  min-width: 0;
+}
+
+.suny-community-guidelines {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 24px;
+}
+
+.suny-community-compose {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 24px;
+  margin-bottom: 18px;
+}
+
+.suny-community-compose-row {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start;
+  gap: 13px;
+  width: 100%;
+}
+
+.suny-community-compose-row form {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 0 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  gap: 12px;
+}
+
+.suny-community-compose textarea,
+.suny-community-compose .suny-form-control {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  min-height: 100px;
+  box-sizing: border-box !important;
+  padding: 15px !important;
+  border-radius: 14px !important;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.8;
+  resize: vertical;
+}
+
+.suny-community-compose-actions {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 0 !important;
+}
+
+.suny-community-posts {
+  width: 100%;
+  display: grid;
+  gap: 16px;
+}
+
+.suny-community-post {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 22px;
+}
+
+.suny-community-post-text {
+  font-size: 14px;
+  line-height: 2;
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+
+.suny-community-comments {
+  width: 100%;
+}
+
+.suny-community-comment {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+}
+
+.suny-comment-form {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+}
+
+.suny-comment-form input {
+  flex: 1 1 0 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box;
+}
+
+.suny-comment-form button {
+  flex-shrink: 0;
+}
+
+@media (max-width: 850px) {
+  .suny-community-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .suny-community-guidelines {
+    order: 2;
+  }
+
+  .suny-community-main {
+    order: 1;
+  }
+}
+
+@media (max-width: 520px) {
+  .suny-community-compose,
+  .suny-community-post,
+  .suny-community-guidelines {
+    padding: 15px;
+  }
+
+  .suny-community-compose-row {
+    gap: 9px;
+  }
+
+  .suny-community-compose-actions {
+    align-items: stretch;
+  }
+
+  .suny-comment-form {
+    flex-direction: column !important;
+    align-items: stretch;
+  }
+
+  .suny-comment-form button {
+    align-self: flex-start;
+  }
+}
+/* Community columns order - RTL layout */
+
+.suny-community-layout {
+  direction: ltr !important;
+  grid-template-columns: minmax(260px, .85fr) minmax(0, 1.4fr) !important;
+}
+
+.suny-community-guidelines {
+  grid-column: 1;
+  direction: rtl;
+}
+
+.suny-community-main {
+  grid-column: 2;
+  direction: rtl;
+}
+
+@media (max-width: 850px) {
+  .suny-community-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .suny-community-guidelines,
+  .suny-community-main {
+    grid-column: 1;
+  }
+
+  .suny-community-main {
+    order: 1;
+  }
+
+  .suny-community-guidelines {
+    order: 2;
+  }
+}
+
+/* SUNY - Notifications Page */
+
+.suny-notifications-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.suny-mark-all {
+  flex-shrink: 0;
+  box-shadow: 0 7px 15px rgba(217,100,138,.18);
+}
+
+.suny-notifications-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 5px 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.suny-notification-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+
+.suny-notification-row:last-child {
+  border-bottom: 0;
+}
+
+.suny-notification-icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  font-size: 19px;
+}
+
+.suny-notification-icon.appointment {
+  background: var(--sky-soft);
+}
+
+.suny-notification-icon.general {
+  background: var(--rose-soft);
+  color: var(--rose);
+}
+
+.suny-notification-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.suny-notification-content h3 {
+  color: var(--ink);
+  font-size: 14px;
+  margin: 0 0 5px;
+}
+
+.suny-notification-content p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.suny-notification-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.suny-notification-date {
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.suny-unread-label {
+  color: var(--rose);
+  background: var(--rose-soft);
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.suny-notification-delete {
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: 10px;
+  padding: 7px 12px;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.suny-notification-delete:hover {
+  color: #C34F62;
+  border-color: #E9B6C3;
+}
+
+.suny-notification-row.is-read .suny-notification-content h3 {
+  color: var(--muted);
+}
+
+.suny-notifications-count {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: end;
+  margin-top: 14px;
+}
+
+.suny-notifications-empty {
+  text-align: center;
+  padding: 45px 15px;
+}
+
+.suny-notifications-empty > span {
+  display: block;
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.suny-notifications-empty h3 {
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.suny-notifications-empty p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 650px) {
+  .suny-notifications-panel {
+    padding: 5px 14px;
+  }
+
+  .suny-notification-row {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .suny-notification-content {
+    flex-basis: calc(100% - 65px);
+  }
+
+  .suny-notification-meta {
+    margin-inline-start: 56px;
+  }
+}
+
+/* SUNY - Growth Page */
+
+.suny-growth-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.suny-growth-filter select {
+  min-width: 150px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+
+.suny-growth-form-panel,
+.suny-growth-stat-card,
+.suny-growth-chart-card,
+.suny-growth-history {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.suny-growth-form-panel {
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.suny-growth-form-panel h2,
+.suny-growth-history h2 {
+  color: var(--ink);
+  font-size: 16px;
+  margin: 0 0 18px;
+}
+
+.suny-growth-form-panel[hidden] {
+  display: none !important;
+}
+
+.suny-growth-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.suny-growth-form-panel .field {
+  margin-bottom: 14px;
+}
+
+.suny-growth-form-panel input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.suny-growth-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.suny-growth-cancel {
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--muted);
+  padding: 11px 18px;
+  border-radius: 12px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.suny-growth-layout {
+  display: grid;
+  grid-template-columns: minmax(230px, .8fr) minmax(0, 1.35fr);
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.suny-growth-stats {
+  display: grid;
+  gap: 18px;
+}
+
+.suny-growth-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px;
+  min-height: 100px;
+  box-sizing: border-box;
+}
+
+.suny-growth-stat-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: var(--sky-soft);
+  font-size: 23px;
+  flex-shrink: 0;
+}
+
+.suny-growth-stat-icon.weight {
+  background: var(--sage-soft);
+}
+
+.suny-growth-stat-card strong {
+  display: block;
+  color: var(--ink);
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.suny-growth-stat-card small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+.suny-growth-chart-card {
+  padding: 22px;
+  min-width: 0;
+}
+
+.suny-growth-card-heading,
+.suny-growth-history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.suny-growth-card-heading h2 {
+  color: var(--ink);
+  font-size: 16px;
+  margin: 0;
+}
+
+.suny-growth-child-tag {
+  background: var(--rose-soft);
+  color: var(--rose);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.suny-growth-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 18px;
+  overflow: visible;
+}
+
+.suny-growth-chart-dates {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 10px;
+  overflow: hidden;
+}
+
+.suny-growth-chart-empty {
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.suny-growth-chart-empty span {
+  font-size: 30px;
+}
+
+.suny-growth-history {
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.suny-growth-history-heading {
+  margin-bottom: 15px;
+}
+
+.suny-growth-history-heading h2 {
+  margin: 0;
+}
+
+.suny-growth-history-heading span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.suny-growth-table-wrap {
+  overflow-x: auto;
+}
+
+.suny-growth-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+  font-size: 12px;
+}
+
+.suny-growth-table th {
+  padding: 13px;
+  background: #F7F1E9;
+  color: var(--muted);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.suny-growth-table th:first-child {
+  border-radius: 12px 0 0 12px;
+}
+
+.suny-growth-table th:last-child {
+  border-radius: 0 12px 12px 0;
+}
+
+.suny-growth-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.suny-growth-delete {
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--muted);
+  border-radius: 9px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.suny-growth-no-records {
+  padding: 30px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  color: var(--muted);
+  text-align: center;
+  line-height: 2;
+}
+
+.suny-growth-no-records .action-btn {
+  display: block;
+  margin: 12px auto 0;
+}
+
+.suny-growth-note {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+@media (max-width: 850px) {
+  .suny-growth-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .suny-growth-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .suny-growth-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .suny-growth-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .suny-growth-stat-card strong {
+    font-size: 23px;
+  }
+}
+
+/* ===== SUNY AI Symptom Analysis ===== */
+
+.symptom-page-heading {
+  margin-bottom: 22px;
+  text-align: right;
+}
+
+.symptom-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 20px;
+  direction: rtl;
+  align-items: stretch;
+}
+
+.symptom-form-card,
+.symptom-history-panel {
+  background: #fff;
+  border: 1px solid #f0e3d8;
+  border-radius: 22px;
+  padding: 25px;
+  min-width: 0;
+  box-shadow: 0 8px 25px rgba(83, 57, 42, 0.04);
+}
+
+.symptom-form-card h2,
+.symptom-history-panel h2 {
+  font-size: 18px;
+  color: #40333e;
+  margin: 0 0 22px;
+}
+
+.symptom-field {
+  margin-bottom: 18px;
+}
+
+.symptom-field label {
+  display: block;
+  font-size: 13px;
+  color: #91818e;
+  margin-bottom: 8px;
+}
+
+.symptom-field select,
+.symptom-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #eee1d7;
+  background: #fdfaf7;
+  border-radius: 15px;
+  padding: 13px 15px;
+  color: #51434e;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.symptom-field select {
+  height: 46px;
+}
+
+.symptom-field textarea {
+  min-height: 90px;
+  resize: vertical;
+  line-height: 1.8;
+}
+
+.symptom-field select:focus,
+.symptom-field textarea:focus {
+  border-color: #65acd5;
+  box-shadow: 0 0 0 3px rgba(101, 172, 213, .12);
+}
+
+.symptom-submit {
+  width: 100%;
+  justify-content: center;
+  margin-top: 2px;
+  background: #59a9d7;
+  border-radius: 15px;
+  min-height: 45px;
+  box-shadow: 0 5px 12px rgba(74, 157, 204, .2);
+}
+
+.symptom-warning {
+  background: #fff1cf;
+  color: #98702a;
+  padding: 13px 15px;
+  border-radius: 14px;
+  font-size: 12px;
+  margin-top: 16px;
+}
+
+.symptom-history-panel {
+  min-height: 510px;
+}
+
+.symptom-history-card {
+  border: 1px solid #f0e3d8;
+  border-radius: 19px;
+  padding: 20px;
+  margin-bottom: 15px;
+  background: #fff;
+}
+
+.symptom-history-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.symptom-history-top strong {
+  color: #40333e;
+  font-size: 16px;
+}
+
+.risk-badge {
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.risk-meter {
+  height: 9px;
+  background: #f2ebe4;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.risk-meter span {
+  display: block;
+  height: 100%;
+  border-radius: 20px;
+}
+
+.symptom-history-level {
+  text-align: right;
+  font-size: 12px;
+  color: #978693;
+  margin-bottom: 10px;
+}
+
+.factor-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 18px;
+}
+
+.factor-tags span {
+  background: #eee9fb;
+  color: #9682ce;
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 12px;
+}
+
+.symptom-history-action {
+  background: #fcf7f1;
+  border-radius: 15px;
+  padding: 17px;
+  color: #51434e;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.symptom-history-action strong {
+  display: block;
+  margin-bottom: 7px;
+}
+
+.symptom-history-action p {
+  margin: 5px 0;
+}
+
+.symptom-history-date {
+  display: block;
+  color: #a394a0;
+  margin-top: 12px;
+}
+
+.symptom-history-empty {
+  padding: 55px 10px;
+}
+
+@media (max-width: 900px) {
+  .symptom-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .symptom-history-panel {
+    min-height: auto;
+  }
+}
+
+.symptom-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px 14px;
+}
+
+.symptom-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.symptom-field input[type="date"],
+.symptom-field select {
+  width: 100%;
+  height: 46px;
+  box-sizing: border-box;
+  border: 1px solid #eee1d7;
+  background: #fdfaf7;
+  border-radius: 14px;
+  padding: 10px 13px;
+  color: #51434e;
+  font-family: inherit;
+}
+
+.symptom-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.symptom-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px;
+  border: 1px solid #eee5dd;
+  border-radius: 12px;
+  background: #fdfaf7;
+  color: #665866;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.symptom-option input {
+  accent-color: #df6790;
+}
+
+.symptom-option:has(input:checked) {
+  background: #fff0f5;
+  border-color: #e9a2bb;
+}
+
+.symptom-field .field-hint {
+  color: #a0919d;
+  font-size: 12px;
+  margin: 5px 0 10px;
+}
+
+@media (max-width: 600px) {
+  .symptom-form-grid,
+  .symptom-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== SUNY Account Settings ===== */
+
+.settings-heading {
+  margin-bottom: 22px;
+}
+
+.settings-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: #fff;
+  border: 1px solid #f0e3d8;
+  border-radius: 22px;
+  padding: 24px 28px;
+  margin-bottom: 22px;
+  box-shadow: 0 7px 22px rgba(83, 57, 42, .04);
+}
+
+.settings-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #fce5ed;
+  color: #df6790;
+  display: grid;
+  place-items: center;
+  font-size: 27px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.settings-profile-info {
+  flex: 1;
+}
+
+.settings-profile-info h2 {
+  color: #40333e;
+  font-size: 19px;
+  margin: 0 0 5px;
+}
+
+.settings-profile-info p {
+  color: #9a8995;
+  font-size: 13px;
+  margin: 0 0 9px;
+}
+
+.settings-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #579b77;
+  font-size: 12px;
+}
+
+.settings-status span {
+  width: 7px;
+  height: 7px;
+  background: #70bd91;
+  border-radius: 50%;
+}
+
+.settings-profile-icon {
+  font-size: 38px;
+  color: #e4a2b8;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.settings-card {
+  min-width: 0;
+  padding: 24px;
+  border-radius: 21px;
+  border: 1px solid #f0e3d8;
+  background: #fff;
+  box-shadow: 0 7px 22px rgba(83, 57, 42, .035);
+}
+
+.settings-section-title {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 22px;
+}
+
+.settings-section-title h2 {
+  font-size: 16px;
+  color: #40333e;
+  margin: 0 0 5px;
+}
+
+.settings-section-title p {
+  font-size: 12px;
+  color: #a0919d;
+  margin: 0;
+}
+
+.settings-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  flex-shrink: 0;
+}
+
+.settings-icon.pink {
+  background: #fce8ef;
+  color: #d95f8b;
+}
+
+.settings-icon.purple {
+  background: #eeeafb;
+  color: #9280c9;
+}
+
+.settings-icon.green {
+  background: #e5f3e9;
+  color: #6a9e7a;
+}
+
+.settings-icon.orange {
+  background: #fff0dc;
+  color: #d79b4f;
+}
+
+.settings-card .field {
+  margin-bottom: 17px;
+}
+
+.settings-card .field input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 46px;
+  border: 1px solid #eee1d7;
+  border-radius: 13px;
+  background: #fdfaf7;
+  padding: 12px 14px;
+  font-family: inherit;
+}
+
+.settings-save {
+  min-width: 145px;
+  border-radius: 13px;
+}
+
+.settings-language-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fcf7f2;
+  border: 1px solid #f0e5dc;
+  border-radius: 14px;
+  padding: 15px;
+}
+
+.settings-language-box strong {
+  display: block;
+  font-size: 13px;
+  color: #51434e;
+}
+
+.settings-language-box p {
+  margin: 6px 0 0;
+  color: #d96791;
+  font-size: 14px;
+}
+
+.settings-language-symbol {
+  font-size: 25px;
+}
+
+.settings-description {
+  color: #958592;
+  font-size: 12px;
+  line-height: 1.9;
+  margin: 14px 0 0;
+}
+
+.settings-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.settings-stat {
+  background: #fcf7f2;
+  border-radius: 14px;
+  padding: 17px 8px;
+  text-align: center;
+}
+
+.settings-stat strong {
+  display: block;
+  color: #d96791;
+  font-size: 25px;
+  margin-bottom: 7px;
+}
+
+.settings-stat span {
+  color: #897b87;
+  font-size: 11px;
+}
+
+.settings-privacy-box {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: #eef7f0;
+  border-radius: 14px;
+  padding: 15px;
+}
+
+.settings-privacy-box > span {
+  font-size: 22px;
+}
+
+.settings-privacy-box strong {
+  color: #547c61;
+  font-size: 13px;
+}
+
+.settings-privacy-box p {
+  color: #78917e;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 7px 0 0;
+}
+
+.settings-link {
+  border: 0;
+  background: transparent;
+  color: #d65f8b;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 14px 0 0;
+  cursor: pointer;
+}
+
+@media (max-width: 800px) {
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .settings-profile-card {
+    padding: 18px;
+  }
+
+  .settings-card {
+    padding: 18px;
+  }
+
+  .settings-stats {
+    gap: 6px;
+  }
+}
