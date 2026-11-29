@@ -29,7 +29,7 @@ async function generateAI(prompt) {
   for (let i = 1; i <= attempts; i++) {
     try {
       response = await ai.models.generateContent({
-        model: "gemini-3.8-flash",
+        model: "gemini-2.5-flash",
         contents: prompt
       });
 
@@ -46,7 +46,7 @@ async function generateAI(prompt) {
 
       if (temporaryError && i < attempts) {
         console.log(`Retrying request... (${i + 1}/${attempts})`);
-        await new Promise(resolve => setTimeout(resolve, 3000 * i));
+        await new Promise(resolve => setTimeout(resolve, 5000 * i));
       } else {
         throw error;
       }
