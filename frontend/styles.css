@@ -5247,3 +5247,10 @@ select:focus-visible {
     display: none;
   }
 }
+.main-content {
+  padding-top: 12px !important;
+}
+
+.page-heading {
+  margin-top: 0 !important;
+}
