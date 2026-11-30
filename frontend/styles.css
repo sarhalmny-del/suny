@@ -5292,3 +5292,79 @@ select:focus-visible {
     gap: 6px;
   }
 }
+
+/* Fix SUNY topbar layout */
+.topbar {
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+  gap: 20px;
+}
+
+.topbar-start {
+  flex: 0 0 auto;
+}
+
+.topbar-actions {
+  display: flex !important;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-inline-start: auto;
+}
+
+.top-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 300px;
+  min-width: 200px;
+  height: 44px;
+  padding: 0 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  position: relative;
+}
+
+.top-search-wrap input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+}
+
+.top-search-wrap input:focus {
+  outline: none;
+}
+
+.language-button,
+.notification-bell,
+.user-menu {
+  flex: 0 0 auto;
+}
+
+.topbar-divider {
+  flex: 0 0 1px;
+}
+
+@media (max-width: 1050px) {
+  .top-search-wrap {
+    width: 220px;
+    min-width: 150px;
+  }
+}
+
+@media (max-width: 760px) {
+  .top-search-wrap {
+    display: none;
+  }
+}
