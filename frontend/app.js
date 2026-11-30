@@ -2837,23 +2837,64 @@ if (event.target.id === 'growthChild') {
     showToast(t('تم تحديث حالة التطعيم','Vaccination status updated'));
   });
 
+
 const globalSearch = document.querySelector('#globalSearch');
 const globalSearchResults = document.querySelector('#globalSearchResults');
 
 if (globalSearch && globalSearchResults) {
-  const searchablePages = {
-    children: 'الأطفال',
-    'health-records': 'السجلات الصحية',
-    vaccinations: 'التطعيمات',
-    appointments: 'المواعيد',
-    'health-guides': 'الإرشادات الصحية',
-    community: 'المجتمع',
-    notifications: 'الإشعارات',
-    growth: 'النمو'
+
+  const searchableCollections = {
+    children: 'children',
+    'health-records': 'health-records',
+    vaccinations: 'vaccinations',
+    appointments: 'appointments',
+    'health-guides': 'health-guides',
+    notifications: 'notifications',
+    growth: 'growth'
   };
 
+  const staticGuides = [
+    {
+      name: 'التغذية الصحية للطفل',
+      details: 'Healthy Nutrition for Children — التغذية المتوازنة والخضروات والفواكه والحبوب والبروتين',
+      page: 'health-guides'
+    },
+    {
+      name: 'نوم الطفل',
+      details: 'Child Sleep — تنظيم النوم ووقت الاستيقاظ وروتين النوم',
+      page: 'health-guides'
+    },
+    {
+      name: 'مراحل النمو',
+      details: 'Growth Milestones — تطور الحركة واللغة والتفاعل الاجتماعي',
+      page: 'health-guides'
+    }
+  ];
+
+  function normalizeSearch(value) {
+    return String(value || '')
+      .toLowerCase()
+      .normalize('NFKC')
+      .replace(/[\u064B-\u065F\u0670]/g, '')
+      .replace(/[أإآ]/g, 'ا')
+      .replace(/ى/g, 'ي')
+      .trim();
+  }
+
+  function getSearchableText(item) {
+    if (item === null || item === undefined) return '';
+
+    if (typeof item === 'object') {
+      return Object.values(item)
+        .map(value => getSearchableText(value))
+        .join(' ');
+    }
+
+    return String(item);
+  }
+
   globalSearch.addEventListener('input', () => {
-    const query = globalSearch.value.trim().toLowerCase();
+    const query = normalizeSearch(globalSearch.value);
     globalSearchResults.innerHTML = '';
 
     if (!query) {
@@ -2863,66 +2904,105 @@ if (globalSearch && globalSearchResults) {
 
     const results = [];
 
-    Object.entries(searchablePages).forEach(([key, label]) => {
-      (records[key] || []).forEach(item => {
-        const name = item.name || '';
-        const details = item.details || '';
+    // البحث في السجلات الأساسية
+    Object.entries(searchableCollections).forEach(([key, collection]) => {
+      (records[collection] || []).forEach(item => {
+        const searchableText = normalizeSearch(getSearchableText(item));
 
-        if (`${name} ${details}`.toLowerCase().includes(query)) {
+        if (searchableText.includes(query)) {
           results.push({
-            name,
-            details,
-            label,
+            name: item.name || item.childName || item.title || '—',
+            details: item.details || item.text || item.symptoms || '',
+            label: title(key),
             page: key
           });
         }
       });
     });
 
-    const guideTexts = [
-      ...document.querySelectorAll('.suny-guide-card')
-    ];
+    // البحث في منشورات المجتمع وتعليقاتها
+    (records.communityPosts || []).forEach(post => {
+      if (normalizeSearch(getSearchableText(post)).includes(query)) {
+        results.push({
+          name: post.author || t('منشور في المجتمع', 'Community post'),
+          details: post.text || '',
+          label: title('community'),
+          page: 'community'
+        });
+      }
+    });
 
-    if (page === 'health-guides') {
-      guideTexts.forEach(card => {
-        const text = card.innerText || '';
+    // البحث في نتائج تحليل الأعراض
+    (records.symptomRecords || []).forEach(item => {
+      if (normalizeSearch(getSearchableText(item)).includes(query)) {
+        results.push({
+          name: item.childName || t('تحليل الأعراض', 'Symptom analysis'),
+          details: item.symptoms || item.notes || '',
+          label: title('ai-symptoms'),
+          page: 'ai-symptoms'
+        });
+      }
+    });
 
-        if (text.toLowerCase().includes(query)) {
-          results.push({
-            name: text.split('\n')[0],
-            details: 'الإرشادات الصحية',
-            label: 'الإرشادات الصحية',
-            page: 'health-guides'
-          });
-        }
-      });
-    }
+    // البحث في الإرشادات الثابتة حتى لو لم نفتح صفحتها
+    staticGuides.forEach(guide => {
+      if (
+        normalizeSearch(guide.name + ' ' + guide.details)
+          .includes(query)
+      ) {
+        results.push({
+          ...guide,
+          label: title('health-guides')
+        });
+      }
+    });
 
-    globalSearchResults.innerHTML = results.length
-      ? results.map((item, index) => `
+    // منع تكرار النتيجة نفسها
+    const uniqueResults = results.filter((item, index, array) =>
+      array.findIndex(result =>
+        result.page === item.page &&
+        result.name === item.name
+      ) === index
+    );
+
+    globalSearchResults.innerHTML = uniqueResults.length
+      ? uniqueResults.map((item, index) => `
           <button
             type="button"
             class="global-search-result"
             data-search-result="${index}"
           >
             ${escapeHtml(item.name)}
-            <small>${escapeHtml(item.label)} — ${escapeHtml(item.details)}</small>
+            <small>
+              ${escapeHtml(item.label)}
+              ${item.details ? ' — ' + escapeHtml(item.details) : ''}
+            </small>
           </button>
         `).join('')
       : `<div class="global-search-empty">
-          ${t('لا توجد نتائج مطابقة','No matching results')}
+          ${t('لا توجد نتائج مطابقة', 'No matching results')}
         </div>`;
 
     globalSearchResults.classList.add('show');
 
-    globalSearchResults.querySelectorAll('[data-search-result]').forEach((button, index) => {
-      button.addEventListener('click', () => {
-        goToPage(results[index].page);
-        globalSearch.value = '';
-        globalSearchResults.classList.remove('show');
+    globalSearchResults
+      .querySelectorAll('[data-search-result]')
+      .forEach((button, index) => {
+        button.addEventListener('click', () => {
+          goToPage(uniqueResults[index].page);
+          globalSearch.value = '';
+          globalSearchResults.classList.remove('show');
+        });
       });
-    });
   });
+
+  document.addEventListener('click', event => {
+    if (!event.target.closest('.top-search-wrap')) {
+      globalSearchResults.classList.remove('show');
+    }
+  });
+}
+
 
   document.addEventListener('click', event => {
     if (!event.target.closest('.top-search-wrap')) {
