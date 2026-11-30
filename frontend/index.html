@@ -154,10 +154,18 @@
           </span>
         </div>
 
-        <div class="topbar-actions">
-          <button class="top-search" data-page="health-guides">
-            ⌕ <span data-ar="ابحث في المنصة..." data-en="Search SUNY...">ابحث في المنصة...</span>
-          </button>
+<div class="top-search-wrap">
+  <span>⌕</span>
+  <input
+    type="search"
+    id="globalSearch"
+    data-ar-placeholder="ابحث في المنصة..."
+    data-en-placeholder="Search SUNY..."
+    placeholder="ابحث في المنصة..."
+    autocomplete="off"
+  >
+  <div id="globalSearchResults" class="global-search-results"></div>
+</div>
 
           <button class="language-button" id="languageButton">◎ <span>English</span></button>
 
