@@ -3004,7 +3004,7 @@ if (globalSearch && globalSearchResults) {
       globalSearchResults.classList.remove('show');
     }
   });
-
+}
 
   document.addEventListener('click', event => {
     const growthToggle = event.target.closest('[data-growth-toggle]');
