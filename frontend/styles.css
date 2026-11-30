@@ -5254,3 +5254,41 @@ select:focus-visible {
 .page-heading {
   margin-top: 0 !important;
 }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+}
+
+.topbar-start,
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.topbar-actions {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+}
+
+.top-search-wrap {
+  width: 280px;
+  min-width: 180px;
+}
+
+@media (max-width: 1050px) {
+  .topbar-actions {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 760px) {
+  .topbar-actions {
+    gap: 6px;
+  }
+}
