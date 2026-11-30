@@ -256,6 +256,47 @@
   }
 
   const t = (ar, en) => locale === 'ar' ? ar : en;
+  // Translation for default notifications and health records
+const recordTranslations = {
+  'زيارة طبيب الأطفال': 'Pediatrician visit',
+  'متابعة دورية': 'Routine follow-up',
+
+  'تذكير بموعد طبي': 'Medical appointment reminder',
+  'راجعي تقويم المواعيد الطبية.': 'Please check the medical appointments calendar.',
+
+  'مرحبًا بك في SUNY': 'Welcome to SUNY',
+  'ابدئي بإضافة ملف طفلك.': 'Start by adding your child’s profile.',
+
+  'ملف الطفل': 'Child profile',
+
+  'موعد متابعة': 'Follow-up appointment',
+  'عيادة الأطفال': 'Pediatric clinic',
+
+  'الجرعة القادمة': 'Next dose',
+  'يرجى مراجعة المختص والجدول المعتمد':
+    'Please consult a healthcare professional and follow the recommended schedule.',
+
+  'قياس الطول والوزن': 'Height and weight measurement',
+  'أضيفي القياسات لمتابعة النمو.': 'Add measurements to track growth.'
+};
+
+function localizedRecordText(item, field) {
+  if (!item) return '';
+
+  if (locale === 'ar') {
+    return item[field] || '';
+  }
+
+  const englishField = `${field}En`;
+
+  if (item[englishField]) {
+    return item[englishField];
+  }
+
+  const value = item[field] || '';
+
+  return recordTranslations[value] || value;
+}
 
   const save = () =>
     localStorage.setItem('suny-html-records', JSON.stringify(records));
@@ -402,8 +443,8 @@
               <div class="notification-item">
                 <span class="notification-icon">♧</span>
                 <div>
-                  <strong>${escapeHtml(n.name)}</strong>
-                  <p>${escapeHtml(n.details)}</p>
+<strong>${escapeHtml(localizedRecordText(n, 'name'))}</strong>
+<p>${escapeHtml(localizedRecordText(n, 'details'))}</p>
                   <small>${dateText(n.date)}</small>
                 </div>
               </div>
@@ -462,9 +503,9 @@
           <tbody>
             ${list.map((item,index)=>`
               <tr>
-                <td><strong>${escapeHtml(item.name)}</strong></td>
+                <td><strong>${escapeHtml(localizedRecordText(item, 'name'))}</strong></td>
                 <td>${dateText(item.date)}</td>
-                ${compact ? '' : `<td>${escapeHtml(item.details || '—')}</td>`}
+                ${compact ? '' : `<td>${escapeHtml(localizedRecordText(item, 'details') || '—')}</td>`}
                 ${compact ? '' : `
                   <td>
                     <button class="delete-btn"
@@ -1032,7 +1073,7 @@ function healthRecordsPage() {
               ${filteredRecords.map(item => `
                 <tr>
                   <td>
-                    <strong>${escapeHtml(item.name)}</strong>
+                    <strong>${escapeHtml(localizedRecordText(item, 'name'))}</strong>
                   </td>
 
                   <td>
@@ -1045,7 +1086,7 @@ function healthRecordsPage() {
 
                   <td>${dateText(item.date)}</td>
 
-                  <td>${escapeHtml(item.details || '—')}</td>
+                  <td>${escapeHtml(localizedRecordText(item, 'details') || '—')}</td>
 
                   <td>
                     <button
@@ -2043,7 +2084,7 @@ function notificationsPage() {
             </div>
 
             <div class="suny-notification-content">
-              <h3>${escapeHtml(item.name || t('إشعار جديد', 'New notification'))}</h3>
+              <h3>${escapeHtml(localizedRecordText(item, 'name') || t('إشعار جديد', 'New notification'))}</h3>
 
               <p>
                 ${escapeHtml(item.details || '')}
