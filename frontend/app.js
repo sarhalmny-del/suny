@@ -1727,19 +1727,41 @@ function healthGuidesPage() {
     }
   ];
 
-  const customGuides = (records['health-guides'] || []).map((item, index) => ({
+  
+const customGuides = (records['health-guides'] || []).map((item, index) => {
+  const isNutritionGuide = [
+    'التغذية الصحية للأطفال',
+    'التغذية الصحية للطفل'
+  ].includes((item.name || '').trim());
+
+  return {
     id: `custom-${index}`,
+
     titleAr: item.name || 'إرشاد جديد',
-    titleEn: item.name || 'New guide',
+    titleEn: isNutritionGuide
+      ? 'Healthy Nutrition for Children'
+      : item.name || 'New guide',
+
     summaryAr: item.details || 'إرشاد صحي إضافي.',
-    summaryEn: item.details || 'Additional health guide.',
-    contentAr: item.details || 'لا توجد تفاصيل إضافية.',
-    contentEn: item.details || 'No additional details.',
+    summaryEn: isNutritionGuide
+      ? 'Educational tips and information'
+      : item.details || 'Additional health guide.',
+
+    contentAr: isNutritionGuide
+      ? 'احرصي على تقديم أطعمة متنوعة ومناسبة لعمر الطفل، تشمل الخضروات والفواكه والحبوب ومصادر البروتين. قدمي الوجبات في أوقات منتظمة، وشجعي الطفل على شرب الماء. تجنبي إجباره على تناول الطعام، وراقبي أي علامات للحساسية الغذائية. عند وجود صعوبات مستمرة في التغذية، استشيري طبيب الأطفال أو أخصائي التغذية.'
+      : item.details || 'لا توجد تفاصيل إضافية.',
+
+    contentEn: isNutritionGuide
+      ? 'Offer a variety of age-appropriate foods, including vegetables, fruits, grains and protein sources. Serve meals at regular times and encourage your child to drink water. Avoid forcing your child to eat, and watch for signs of food allergies. Consult a pediatrician or nutritionist if feeding difficulties persist.'
+      : item.details || 'No additional details.',
+
     category: item.category || 'nutrition',
     icon: '📘',
     custom: true,
     originalIndex: index
-  }));
+  };
+});
+
 
   const allGuides = [...guides, ...customGuides];
 
