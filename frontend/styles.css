@@ -5173,3 +5173,77 @@ select:focus-visible {
     gap: 6px;
   }
 }
+
+.top-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 12px;
+  padding: 8px 12px;
+  min-width: 220px;
+  color: var(--muted);
+}
+
+.top-search-wrap input {
+  border: 0;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.global-search-results {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 8px 25px #00000012;
+  max-height: 320px;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.global-search-results.show {
+  display: block;
+}
+
+.global-search-result {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  background: #fff;
+  text-align: start;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.global-search-result:hover {
+  background: #f5f8fa;
+}
+
+.global-search-result small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.global-search-empty {
+  padding: 14px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 1050px) {
+  .top-search-wrap {
+    display: none;
+  }
+}
