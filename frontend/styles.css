@@ -5242,7 +5242,7 @@ select:focus-visible {
   font-size: 12px;
 }
 
-@media (max-width: 1050px) {
+@media (max-width: 760px) {
   .top-search-wrap {
     display: none;
   }
