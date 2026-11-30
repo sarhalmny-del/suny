@@ -2996,12 +2996,7 @@ if (globalSearch && globalSearchResults) {
       });
   });
 
-  document.addEventListener('click', event => {
-    if (!event.target.closest('.top-search-wrap')) {
-      globalSearchResults.classList.remove('show');
-    }
-  });
-}
+  
 
 
   document.addEventListener('click', event => {
@@ -3009,7 +3004,7 @@ if (globalSearch && globalSearchResults) {
       globalSearchResults.classList.remove('show');
     }
   });
-}
+
 
   document.addEventListener('click', event => {
     const growthToggle = event.target.closest('[data-growth-toggle]');
