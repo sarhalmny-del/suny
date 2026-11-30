@@ -146,46 +146,51 @@
     </aside>
 
     <div class="main-column">
-      <header class="topbar">
-        <div class="topbar-start">
-          <button class="icon-button mobile-menu" id="menuButton" aria-label="فتح القائمة">☰</button>
-          <span class="top-crumb">
-            SUNY <span>‹</span> <span id="crumbLabel">لوحة التحكم</span>
-          </span>
-        </div>
-<div class="topbar-end">
-<div class="top-search-wrap">
-  <span>⌕</span>
-  <input
-    type="search"
-    id="globalSearch"
-    data-ar-placeholder="ابحث في المنصة..."
-    data-en-placeholder="Search SUNY..."
-    placeholder="ابحث في المنصة..."
-    autocomplete="off"
-  >
-  <div id="globalSearchResults" class="global-search-results"></div>
-</div>
+     
+<header class="topbar">
+  <div class="topbar-start">
+    <button class="icon-button mobile-menu" id="menuButton" aria-label="فتح القائمة">☰</button>
+    <span class="top-crumb">
+      SUNY <span>‹</span> <span id="crumbLabel">لوحة التحكم</span>
+    </span>
+  </div>
 
-          <button class="language-button" id="languageButton">◎ <span>English</span></button>
+  <div class="topbar-actions">
+    <div class="top-search-wrap">
+      <span>⌕</span>
+      <input
+        type="search"
+        id="globalSearch"
+        data-ar-placeholder="ابحث في المنصة..."
+        data-en-placeholder="Search SUNY..."
+        placeholder="ابحث في المنصة..."
+        autocomplete="off"
+      >
+      <div id="globalSearchResults" class="global-search-results"></div>
+    </div>
 
-          <button class="icon-button notification-bell"
-                  data-page="notifications" aria-label="الإشعارات">
-            ♧<span id="unreadBadge">2</span>
-          </button>
+    <button class="language-button" id="languageButton">
+      ◎ <span>English</span>
+    </button>
 
-          <span class="topbar-divider"></span>
+    <button class="icon-button notification-bell"
+            data-page="notifications" aria-label="الإشعارات">
+      ♧<span id="unreadBadge">2</span>
+    </button>
 
-          <button class="user-menu" data-page="settings"
-                  style="border:0;background:none;text-align:start;cursor:pointer">
-            <span class="avatar small" id="userAvatar">ل</span>
-            <span>
-              <strong id="userName">ولي الأمر</strong>
-              <small id="userRole">حساب ولي الأمر</small>
-            </span>
-          </button>
-        </div>
-      </header>
+    <span class="topbar-divider"></span>
+
+    <button class="user-menu" data-page="settings"
+            style="border:0;background:none;text-align:start;cursor:pointer">
+      <span class="avatar small" id="userAvatar">ل</span>
+      <span>
+        <strong id="userName">ولي الأمر</strong>
+        <small id="userRole">حساب ولي الأمر</small>
+      </span>
+    </button>
+  </div>
+</header>
+
 
       <main id="main-content" class="main-content"></main>
 
