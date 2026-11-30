@@ -2837,6 +2837,100 @@ if (event.target.id === 'growthChild') {
     showToast(t('تم تحديث حالة التطعيم','Vaccination status updated'));
   });
 
+const globalSearch = document.querySelector('#globalSearch');
+const globalSearchResults = document.querySelector('#globalSearchResults');
+
+if (globalSearch && globalSearchResults) {
+  const searchablePages = {
+    children: 'الأطفال',
+    'health-records': 'السجلات الصحية',
+    vaccinations: 'التطعيمات',
+    appointments: 'المواعيد',
+    'health-guides': 'الإرشادات الصحية',
+    community: 'المجتمع',
+    notifications: 'الإشعارات',
+    growth: 'النمو'
+  };
+
+  globalSearch.addEventListener('input', () => {
+    const query = globalSearch.value.trim().toLowerCase();
+    globalSearchResults.innerHTML = '';
+
+    if (!query) {
+      globalSearchResults.classList.remove('show');
+      return;
+    }
+
+    const results = [];
+
+    Object.entries(searchablePages).forEach(([key, label]) => {
+      (records[key] || []).forEach(item => {
+        const name = item.name || '';
+        const details = item.details || '';
+
+        if (`${name} ${details}`.toLowerCase().includes(query)) {
+          results.push({
+            name,
+            details,
+            label,
+            page: key
+          });
+        }
+      });
+    });
+
+    const guideTexts = [
+      ...document.querySelectorAll('.suny-guide-card')
+    ];
+
+    if (page === 'health-guides') {
+      guideTexts.forEach(card => {
+        const text = card.innerText || '';
+
+        if (text.toLowerCase().includes(query)) {
+          results.push({
+            name: text.split('\n')[0],
+            details: 'الإرشادات الصحية',
+            label: 'الإرشادات الصحية',
+            page: 'health-guides'
+          });
+        }
+      });
+    }
+
+    globalSearchResults.innerHTML = results.length
+      ? results.map((item, index) => `
+          <button
+            type="button"
+            class="global-search-result"
+            data-search-result="${index}"
+          >
+            ${escapeHtml(item.name)}
+            <small>${escapeHtml(item.label)} — ${escapeHtml(item.details)}</small>
+          </button>
+        `).join('')
+      : `<div class="global-search-empty">
+          ${t('لا توجد نتائج مطابقة','No matching results')}
+        </div>`;
+
+    globalSearchResults.classList.add('show');
+
+    globalSearchResults.querySelectorAll('[data-search-result]').forEach((button, index) => {
+      button.addEventListener('click', () => {
+        goToPage(results[index].page);
+        globalSearch.value = '';
+        globalSearchResults.classList.remove('show');
+      });
+    });
+  });
+
+  document.addEventListener('click', event => {
+    if (!event.target.closest('.top-search-wrap')) {
+      globalSearchResults.classList.remove('show');
+    }
+  });
+}
+
   document.addEventListener('click', event => {
     const growthToggle = event.target.closest('[data-growth-toggle]');
 
