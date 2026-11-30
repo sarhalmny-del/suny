@@ -2087,7 +2087,7 @@ function notificationsPage() {
               <h3>${escapeHtml(localizedRecordText(item, 'name') || t('إشعار جديد', 'New notification'))}</h3>
 
               <p>
-                ${escapeHtml(item.details || '')}
+                ${escapeHtml(localizedRecordText(item, 'details'))}
               </p>
             </div>
 
