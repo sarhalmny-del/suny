@@ -1433,15 +1433,15 @@ function appointmentsPage() {
 
   // المواعيد الطبية المضافة يدويًا
   const manualEvents = appointments
-    .filter(item => item.date)
-    .map((item, index) => ({
-      name: item.name,
-      details: item.details || '',
-      date: item.date,
-      childName: item.childName || '',
-      type: 'appointment',
-      originalIndex: index
-    }));
+  .filter(item => item.date)
+  .map((item, index) => ({
+    name: localizedRecordText(item, 'name'),
+    details: localizedRecordText(item, 'details'),
+    date: item.date,
+    childName: item.childName || '',
+    type: 'appointment',
+    originalIndex: index
+  }));
 
   // استخراج مواعيد التطعيمات من جدول كل طفل
   const vaccineEvents = [];
